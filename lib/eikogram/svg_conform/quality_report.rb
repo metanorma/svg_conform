@@ -271,8 +271,12 @@ module Eikogram
         @emojis = emojis
       end
 
+      # The theme every report renders with: see DEFAULT at the end of this
+      # class (GLOBAL READ-ONLY — the packaged colors and emojis, built once
+      # and deep-frozen with Ractor.make_shareable, so every Ractor renders
+      # with the same theme).
       def self.default
-        @default ||= new
+        DEFAULT
       end
 
       def wrap(text, color)
@@ -339,6 +343,16 @@ module Eikogram
           critical: "💥",
         }
       end
+
+      # The theme every report renders with, built once when this class has
+      # finished loading (+new+ needs the defaults above).
+      #
+      # GLOBAL READ-ONLY: read by every Ractor through +default+. The lazy
+      # class ivar memo this replaced (+@default ||= new+) raised
+      # Ractor::IsolationError from a worker Ractor. A custom theme is still a
+      # plain +TerminalTheme.new(colors:, emojis:)+.
+      # rubocop:disable-next Lint/UselessConstantScoping
+      DEFAULT = Ractor.make_shareable(new)
     end
   end
 end

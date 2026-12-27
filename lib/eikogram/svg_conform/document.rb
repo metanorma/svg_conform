@@ -97,7 +97,15 @@ module Eikogram
       end
 
       def traverse(&)
-        traverse_node(root, &) if root
+        return unless root
+
+        # Collect every node before yielding any of them: a block may mutate
+        # the tree while it runs (a remediation assigning text on a style
+        # element), and walking a tree that changes under the walk loops
+        # forever on the current adapter.
+        nodes = []
+        collect_nodes(root, nodes)
+        nodes.each(&)
       end
 
       def svg_elements
@@ -286,13 +294,12 @@ module Eikogram
         raise ParseError, "Root element must be 'svg', found '#{root_name}'"
       end
 
-      def traverse_node(node, &block)
-        yield node if block
-
+      def collect_nodes(node, nodes)
+        nodes << node
         return unless node.respond_to?(:children)
 
-        node.children.each do |child|
-          traverse_node(child, &block)
+        node.children.to_a.each do |child|
+          collect_nodes(child, nodes)
         end
       end
     end

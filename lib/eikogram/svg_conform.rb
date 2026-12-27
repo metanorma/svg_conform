@@ -78,17 +78,24 @@ module Eikogram
 
     # True when the optional lens_core diagnostics renderer is installed.
     def self.lens_core_available?
-      return @lens_core_available unless @lens_core_available.nil?
-
-      @lens_core_available = begin
-        require "lens_core"
-        true
-      rescue LoadError
-        false
-      end
+      LENS_CORE_AVAILABLE
     end
 
     require_relative "svg_conform/diagnostics/lens_core_adapter"
+
+    # Whether the optional lens_core diagnostics renderer is installed.
+    #
+    # GLOBAL READ-ONLY: decided once while this gem loads — the adapter
+    # required above already loads lens_core, so a second +require+ is a
+    # no-op. The lazy class ivar memo this replaces raised
+    # Ractor::IsolationError from a worker Ractor, which cannot +require+ the
+    # gem for itself.
+    LENS_CORE_AVAILABLE = begin
+      require "lens_core"
+      true
+    rescue LoadError
+      false
+    end
 
     # Autoload core classes
     autoload :CoverageMatrix, "eikogram/svg_conform/coverage_matrix"
@@ -135,6 +142,7 @@ module Eikogram
     autoload :ImageQualityAnalyzer, "eikogram/svg_conform/image_quality_analyzer"
     autoload :SvgQualityReport, "eikogram/svg_conform/quality_report"
     autoload :SvgQualityBatchReport, "eikogram/svg_conform/quality_report"
+    autoload :TerminalTheme, "eikogram/svg_conform/quality_report"
 
     # Quality metrics sub-system
     module QualityMetrics
