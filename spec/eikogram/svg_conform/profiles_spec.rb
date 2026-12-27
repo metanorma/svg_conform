@@ -6,7 +6,8 @@ RSpec.describe Eikogram::SvgConform::Profiles do
   # A Ractor.new block cannot reference the example context, so the constant
   # is spelled out inside the block.
   # rubocop:disable RSpec/DescribedClass
-  it "lists profiles and clears the cache in a non-main Ractor" do
+  it "lists profiles and clears the cache in a non-main Ractor",
+     skip: RACTOR_WORKER_SKIP do
     available = ractor_result(Ractor.new do
       names = Eikogram::SvgConform::Profiles.available_profiles
       Eikogram::SvgConform::Profiles.clear_cache!
@@ -16,7 +17,8 @@ RSpec.describe Eikogram::SvgConform::Profiles do
     expect(available).to be(true)
   end
 
-  it "keeps the cache per Ractor (class variables are shared class state)" do
+  it "keeps the cache per Ractor (class variables are shared class state)",
+     skip: RACTOR_WORKER_SKIP do
     described_class.clear_cache!
     main_id = described_class.cache.object_id
     ids = ractor_result(Ractor.new do

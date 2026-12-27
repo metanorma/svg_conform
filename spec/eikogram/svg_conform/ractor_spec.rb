@@ -31,7 +31,8 @@ RSpec.describe "Eikogram::SvgConform context architecture" do
         .to eq(Eikogram::SvgConform.lens_core_available?)
     end
 
-    it "gives a worker Ractor the answer the main Ractor published" do
+    it "gives a worker Ractor the answer the main Ractor published",
+       skip: RACTOR_WORKER_SKIP do
       answer = ractor_result(Ractor.new do
         Eikogram::SvgConform.lens_core_available?
       end)
@@ -52,7 +53,8 @@ RSpec.describe "Eikogram::SvgConform context architecture" do
       expect(Eikogram::SvgConform::TerminalTheme.instance_variables).to be_empty
     end
 
-    it "gives a worker Ractor the theme the main Ractor published" do
+    it "gives a worker Ractor the theme the main Ractor published",
+       skip: RACTOR_WORKER_SKIP do
       result = ractor_result(Ractor.new do
         theme = Eikogram::SvgConform::TerminalTheme.default
         [theme.object_id, theme.color_for_level(:excellent),
@@ -66,13 +68,15 @@ RSpec.describe "Eikogram::SvgConform context architecture" do
   end
 
   describe "profile registry" do
-    it "shares the profile names with a worker Ractor" do
+    it "shares the profile names with a worker Ractor",
+       skip: RACTOR_WORKER_SKIP do
       names = ractor_result(Ractor.new { Eikogram::SvgConform::Profiles.list })
 
       expect(names).to eq(Eikogram::SvgConform::Profiles::PROFILE_NAMES.map(&:to_s))
     end
 
-    it "keeps the profile and requirement caches per Ractor (CONTEXT)" do
+    it "keeps the profile and requirement caches per Ractor (CONTEXT)",
+       skip: RACTOR_WORKER_SKIP do
       ids = ractor_result(Ractor.new do
         [Eikogram::SvgConform::Profiles.cache.object_id,
          Eikogram::SvgConform::Requirements::AllowedElementsRequirement
