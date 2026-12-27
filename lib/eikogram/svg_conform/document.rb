@@ -19,13 +19,26 @@ module Eikogram
         @source_serialized ? true : false
       end
 
+      # Opening bytes of inline SVG: an optional UTF-8 BOM and blanks, then
+      # markup. Matched against a short prefix, never a copy of the input.
+      MARKUP_HEAD = /\A(?:\xEF\xBB\xBF)?[ \t\r\n]*</n
+
+      # The longest input that can still name a file on any platform.
+      PATH_BYTES_MAX = 32_768
+
+      # Each byte of a candidate path is copied into a UTF-16 buffer by the
+      # Windows stat path, so only a short prefix decides "markup or path".
+      MARKUP_HEAD_BYTES = 64
+
+      private_constant :MARKUP_HEAD, :PATH_BYTES_MAX, :MARKUP_HEAD_BYTES
+
       def initialize(content_or_path)
         candidate = content_or_path.to_s
         if candidate.b.include?("\0")
           raise ParseError, "SVG input contains a NUL byte"
         end
 
-        if File.exist?(candidate)
+        if path_input?(candidate) && File.exist?(candidate)
           @file_path = content_or_path
           @content = File.read(@file_path)
         else
@@ -262,6 +275,19 @@ module Eikogram
       end
 
       private
+
+      # True when the input can name a file. Inline SVG is markup and a
+      # document is never a path, so it is not stat'ed: every Document.new
+      # paid a filesystem probe with the whole document, and on Windows the
+      # stat path allocates a UTF-16 copy plus a tmp buffer of twice the
+      # input size for it — where the Ruby 4.0 VM aborted
+      # (eikogram/eikogram-svg-conform#196).
+      def path_input?(string)
+        return false if string.bytesize > PATH_BYTES_MAX
+
+        head = string.byteslice(0, MARKUP_HEAD_BYTES)
+        !head.b.match?(MARKUP_HEAD)
+      end
 
       def parse_document
         if @content.is_a?(String) && !@content.valid_encoding?
