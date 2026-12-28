@@ -26,18 +26,34 @@ For example, two checks that both list `viewBox` contribute one distinct
 attribute. The counters describe what the profile checks, including names
 it forbids. They do not measure how many documents pass validation.
 
+== Measured fixture coverage
+
+link:../data/coverage/measured.yml[The measured report] records the gem
+version and the results of SAX validation against each shipped profile.
+`coverage:measure` reads SVGs recursively under `spec/fixtures`, excluding
+`fuzz` directories. `fuzz_skipped` counts those excluded SVGs once for the
+whole corpus. Each profile's `files_read` includes `parse_failures`.
+The task discards partial counts from those failures. A document that parses
+but violates a profile still contributes to the totals.
+
+Under `elements`, each element name has the same counters as a batch report.
+`seen` counts occurrences and `checked` counts occurrences covered by the
+profile's rules. `errors`, `warnings` and `infos` count findings attached to
+those elements. A single occurrence can have multiple findings.
+
 == Preparing a release
 
-After bumping the gem version or changing profiles or coverage declarations,
+After changing the version, profiles, coverage declarations, validator or fixtures,
 run these commands from the repository root.
 
 [source,shell]
 ----
 bundle exec rake coverage:write
-git diff -- data/coverage/profiles.yml
+bundle exec rake coverage:measure
+git diff -- data/coverage/
 bundle exec rake coverage:check
 ----
 
-Review the counters and matrix changes and commit `data/coverage/profiles.yml`
-with the release. The check regenerates the report in memory and fails if
-the file is missing or differs, including when only the version changed.
+Review the changes and commit both reports with the release.
+`coverage:check` regenerates both reports in memory and fails if either
+file is missing or stale, including when only the version changed.
