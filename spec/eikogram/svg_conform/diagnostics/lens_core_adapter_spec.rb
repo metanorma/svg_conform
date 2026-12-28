@@ -30,6 +30,73 @@ RSpec.describe Eikogram::SvgConform::Diagnostics::LensCoreAdapter do
   end
 
   describe ".call" do
+    it "runs an interface-only requirement without a coverage declaration" do
+      duck = Class.new do
+        include Eikogram::SvgConform::Interfaces::RequirementInterface
+
+        def id = "duck"
+        def type = "DuckReq"
+      end.new
+      duck_profile = Eikogram::SvgConform::Profile.new(name: "duck", requirements: [duck])
+      svg = '<svg viewBox="0 0 1 1"><circle/></svg>'
+      expect(duck).to receive(:validate_sax_element).twice.and_call_original
+
+      validation = Eikogram::SvgConform::Validator.new.validate(svg, profile: duck_profile)
+
+      expect(validation.errors).to be_empty
+      counts = described_class.call(validation).coverage.counts
+      expect(counts.fetch("svg")).to include("seen" => 1, "checked" => 0)
+      expect(counts.fetch("circle")).to include("seen" => 1, "checked" => 0)
+    end
+
+    { "missing" => {}, "duplicate" => { id: "x" } }.each do |kind, options|
+      it "keeps coverage from both requirements with #{kind} IDs" do
+        requirements = [
+          Eikogram::SvgConform::Requirements::ForbiddenContentRequirement.new(
+            **options, forbidden_elements: ["script"],
+          ),
+          Eikogram::SvgConform::Requirements::ViewboxRequiredRequirement.new(**options),
+        ]
+        custom_profile = Eikogram::SvgConform::Profile.new(name: kind, requirements: requirements)
+        svg = '<svg viewBox="0 0 1 1"><script/><circle/></svg>'
+        validation = Eikogram::SvgConform::Validator.new.validate(svg, profile: custom_profile)
+        counts = described_class.call(validation).coverage.counts
+
+        expect(counts.fetch("script")).to include("seen" => 1, "checked" => 1, "errors" => 1)
+        expect(counts.fetch("svg")).to include("seen" => 1, "checked" => 1)
+        expect(counts.fetch("circle")).to include("seen" => 1, "checked" => 0)
+      end
+    end
+
+    it "counts every element checked by a namespace-only profile, including rejected names" do
+      namespace = Eikogram::SvgConform::Requirements::NamespaceRequirement.new(
+        id: "ns", allowed_namespaces: ["http://www.w3.org/2000/svg"],
+      )
+      namespace_profile = Eikogram::SvgConform::Profile.new(name: "ns", requirements: [namespace])
+      svg = <<~SVG
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:x="http://example.com/x" viewBox="0 0 10 10">
+          <circle r="1"/><rect width="1" height="1"/><x:foo/><script/><text>hi</text>
+        </svg>
+      SVG
+      validation = Eikogram::SvgConform::Validator.new.validate(svg, profile: namespace_profile)
+      counts = described_class.call(validation).coverage.counts
+
+      expect(counts.fetch("x:foo")).to include("seen" => 1, "checked" => 1, "errors" => 1)
+      %w[svg circle rect script text].each do |name|
+        expect(counts.fetch(name)).to include("seen" => 1, "checked" => 1, "errors" => 0)
+      end
+    end
+
+    it "reports uncovered elements as seen but unchecked in LensCore and JSON" do
+      svg = '<svg viewBox="0 0 10 10"><circle/></svg>'
+      validation = Eikogram::SvgConform::Validator.new.validate(svg, profile: profile)
+      report = described_class.call(validation)
+
+      expect(report.coverage.counts.fetch("svg")).to include("seen" => 1, "checked" => 1)
+      expect(report.coverage.counts.fetch("circle")).to include("seen" => 1, "checked" => 0)
+      expect(JSON.parse(validation.to_json).fetch("coverage")).to eq(report.coverage.to_h)
+    end
+
     it "reports SAX coverage by element name for a fixture SVG" do
       fixture = File.expand_path("../../../fixtures/diagnostics/external-reference-info.svg",
                                  __dir__)

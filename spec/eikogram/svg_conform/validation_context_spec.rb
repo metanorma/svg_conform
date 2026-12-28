@@ -2,8 +2,70 @@
 
 RSpec.describe Eikogram::SvgConform::ValidationContext do
   let(:document) { nil }
-  let(:profile) { instance_double(Eikogram::SvgConform::Profile) }
+  let(:profile) { Eikogram::SvgConform::Profile.new(requirements: []) }
   let(:context) { described_class.new(document, profile) }
+
+  describe "#record_element" do
+    let(:counts) { context.coverage_tally.to_coverage.counts }
+
+    it "checks only names declared by the profile, reading each declaration once" do
+      profile.add_requirement(
+        Eikogram::SvgConform::Requirements::ViewboxRequiredRequirement.new(id: "viewbox"),
+      )
+      profile.add_requirement(
+        Eikogram::SvgConform::Requirements::ForbiddenContentRequirement.new(
+          id: "forbidden", forbidden_elements: ["script"],
+        ),
+      )
+      expect(profile.requirements).to all(receive(:coverage).once.and_call_original)
+
+      %w[svg circle script circle].each { |name| context.record_element(name) }
+
+      expect(counts.fetch("svg")).to include("seen" => 1, "checked" => 1)
+      expect(counts.fetch("script")).to include("seen" => 1, "checked" => 1)
+      expect(counts.fetch("circle")).to include("seen" => 2, "checked" => 0)
+    end
+
+    it "checks both listed and unlisted names against an element allowlist" do
+      profile.add_requirement(
+        Eikogram::SvgConform::Requirements::AllowedElementsRequirement.new(
+          id: "allowed", element_configs: [{ tag: "rect" }],
+        ),
+      )
+
+      context.record_element("rect")
+      context.record_element("circle")
+
+      expect(counts.fetch("rect")).to include("seen" => 1, "checked" => 1)
+      expect(counts.fetch("circle")).to include("seen" => 1, "checked" => 1)
+    end
+
+    it "limits wildcard coverage to the validation that declared it" do
+      profile.add_requirement(
+        Eikogram::SvgConform::Requirements::ForbiddenContentRequirement.new(
+          id: "forbidden", forbidden_elements: ["*"],
+        ),
+      )
+      context.record_element("circle")
+      expect(counts.fetch("circle")).to include("seen" => 1, "checked" => 1)
+
+      profile.remove_requirement("forbidden")
+      next_context = described_class.new(nil, profile)
+      next_context.record_element("circle")
+      expect(next_context.coverage_tally.to_coverage.counts.fetch("circle"))
+        .to include("seen" => 1, "checked" => 0)
+    end
+
+    it "skips coverage declarations and the tally when LensCore coverage is unavailable" do
+      hide_const("LensCore::Coverage::Tally")
+      requirement = Eikogram::SvgConform::Requirements::ViewboxRequiredRequirement.new
+      profile.add_requirement(requirement)
+      expect(requirement).not_to receive(:coverage)
+
+      context.record_element("circle")
+      expect(context.coverage_tally).to be_nil
+    end
+  end
 
   describe "#state_for" do
     # Create test requirement with nested State class

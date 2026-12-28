@@ -46,8 +46,6 @@ module Eikogram
                      source_serialized: false)
         @profile = profile
         @source = source
-        @source_path = source_path
-        @source_serialized = source_serialized
         @source_validated = false
         @element_stack = [] # Track parent-child hierarchy
         @path_stack = [] # Current element path
@@ -63,7 +61,10 @@ module Eikogram
         @requirements = @profile.requirements || []
 
         # Create validation context (without document reference for SAX)
-        @context = create_sax_context
+        @context = ValidationContext.new(
+          nil, profile, source: source, source_path: source_path,
+                        source_serialized: source_serialized
+        )
 
         # Classify requirements into immediate vs deferred (use instance cache)
         @immediate_requirements, @deferred_requirements = classify_requirements_with_cache
@@ -181,36 +182,13 @@ module Eikogram
         return if @source.is_a?(String) && !@source.valid_encoding?
 
         @requirements.each do |req|
-          req.validate_source(@source, @context)
+          req.validate_source(@source, @context) if req.respond_to?(:validate_source)
         end
       end
 
       def create_incomplete_result
         # Return result even if parsing incomplete
         ValidationResult.new(nil, @profile, @context)
-      end
-
-      # Create a SAX-compatible validation context
-      def create_sax_context
-        # Create context using TrackerFactory for cleaner initialization
-        trackers = Validation::TrackerFactory.create_all_trackers(nil)
-
-        context = ValidationContext.allocate
-        context.instance_variable_set(:@document, nil)
-        context.instance_variable_set(:@profile, @profile)
-        context.instance_variable_set(:@error_tracker, trackers[:error_tracker])
-        context.instance_variable_set(:@node_id_manager,
-                                      trackers[:node_id_manager])
-        context.instance_variable_set(:@structural_invalidity_tracker,
-                                      trackers[:structural_invalidity_tracker])
-        context.instance_variable_set(:@reference_manifest,
-                                      trackers[:reference_manifest])
-        context.instance_variable_set(:@source, @source)
-        context.instance_variable_set(:@source_path, @source_path)
-        context.instance_variable_set(:@source_serialized, @source_serialized)
-        context.instance_variable_set(:@fixes, [])
-        context.instance_variable_set(:@state_registry, {})
-        context
       end
 
       # Classify requirements based on validation needs (with instance-level caching)
