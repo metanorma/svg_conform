@@ -1,0 +1,133 @@
+{
+  "definitions": {
+    "fixture_pass_percent": "Percentage of the profile's validation fixtures in spec/fixtures/profiles that receive the expected verdict: a valid fixture validates with no errors, an invalid fixture validates with at least one error. Null when the profile ships no fixture corpus.",
+    "registered_percent": "Percentage of the profile's declared requirement rules whose YAML type resolves to a shipped requirement class that overrides at least one validation hook in Eikogram::SvgConform::Requirements.",
+    "rules": "Declared requirement rules of the profile; a requirement with named categories counts one rule per category, every other requirement counts one.",
+    "svg2_delta_percent": "Percentage of in-scope SVG 2 Candidate Recommendation (6 October 2026) Appendix K.2 feature deltas the profile addresses, excluding deltas marked out_of_scope. A delta is addressed when its recorded checks pass against the live validator."
+  },
+  "generated_by": "script/conformance_metrics.rb",
+  "profiles": [
+    {
+      "description": "Base SVG validation profile with common requirements",
+      "fixtures": null,
+      "profile": "base",
+      "registered": 3,
+      "registered_percent": 100.0,
+      "rules": 3,
+      "specification": null,
+      "svg2_deltas": {
+        "addressed": 2,
+        "in_scope": 125,
+        "percent": 1.6
+      }
+    },
+    {
+      "description": "Lucid SVG Fix Profile - Removes invalid use element references and namespace attributes from Lucid-generated SVGs",
+      "fixtures": null,
+      "profile": "lucid_fix",
+      "registered": 3,
+      "registered_percent": 100.0,
+      "rules": 3,
+      "specification": null,
+      "svg2_deltas": {
+        "addressed": 0,
+        "in_scope": 125,
+        "percent": 0.0
+      }
+    },
+    {
+      "description": "Metanorma SVG Profile - SVG requirements for Metanorma technical documents with embedded resources",
+      "fixtures": null,
+      "profile": "metanorma-sample",
+      "registered": 12,
+      "registered_percent": 100.0,
+      "rules": 12,
+      "specification": null,
+      "svg2_deltas": {
+        "addressed": 49,
+        "in_scope": 125,
+        "percent": 39.2
+      }
+    },
+    {
+      "description": "Security-focused profile that disallows external CSS references",
+      "fixtures": null,
+      "profile": "no_external_css",
+      "registered": 1,
+      "registered_percent": 100.0,
+      "rules": 1,
+      "specification": null,
+      "svg2_deltas": {
+        "addressed": 0,
+        "in_scope": 125,
+        "percent": 0.0
+      }
+    },
+    {
+      "description": "SVG 1.1 Full (Second Edition) document grammar under static processing",
+      "fixtures": {
+        "passed": 14,
+        "percent": 100.0,
+        "total": 14
+      },
+      "profile": "svg_1_1_full_static",
+      "registered": 9,
+      "registered_percent": 100.0,
+      "rules": 9,
+      "specification": "https://www.w3.org/TR/2011/REC-SVG11-20110816/",
+      "svg2_deltas": {
+        "addressed": 50,
+        "in_scope": 125,
+        "percent": 40.0
+      }
+    },
+    {
+      "description": "SVG 1.2 RFC Profile (RFC 7996) - Black and white diagrams for technical documents",
+      "fixtures": null,
+      "profile": "svg_1_2_rfc",
+      "registered": 11,
+      "registered_percent": 100.0,
+      "rules": 11,
+      "specification": null,
+      "svg2_deltas": {
+        "addressed": 76,
+        "in_scope": 125,
+        "percent": 60.8
+      }
+    },
+    {
+      "description": "SVG 1.2 RFC Profile with RDF metadata support - Allows RDF/Dublin Core metadata in SVG files",
+      "fixtures": null,
+      "profile": "svg_1_2_rfc_with_rdf",
+      "registered": 7,
+      "registered_percent": 100.0,
+      "rules": 7,
+      "specification": null,
+      "svg2_deltas": {
+        "addressed": 61,
+        "in_scope": 125,
+        "percent": 48.8
+      }
+    },
+    {
+      "description": "Opt-in SVG 2 secure-static processing mode: no script, animation, interaction or external resources",
+      "fixtures": {
+        "passed": 28,
+        "percent": 100.0,
+        "total": 28
+      },
+      "profile": "svg_2_secure_static",
+      "registered": 4,
+      "registered_percent": 100.0,
+      "rules": 4,
+      "specification": "https://www.w3.org/TR/2026/CR-SVG2-20261006/",
+      "svg2_deltas": {
+        "addressed": 11,
+        "in_scope": 125,
+        "percent": 8.8
+      }
+    }
+  ],
+  "schema": 1,
+  "source": "https://github.com/eikogram/eikogram-svg-conform"
+}
