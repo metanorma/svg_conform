@@ -121,7 +121,7 @@ module Eikogram
 
         @coverage_tally ||= LensCore::Coverage::Tally.new(unit: "element")
         @coverage_tally.seen(name)
-        @coverage_tally.checked(name) if @covers_all_elements || @covered_elements.include?(name)
+        @coverage_tally.checked(name) if covered_element?(name)
       end
 
       # Delegate error tracking methods to ErrorTracker
@@ -278,6 +278,11 @@ module Eikogram
       end
 
       private
+
+      def covered_element?(name)
+        @covers_all_elements || @covered_elements.include?(name) ||
+          (name.include?(":") && @covered_elements.include?(name.rpartition(":").last))
+      end
 
       def prepare_element_coverage
         @covered_elements = Set.new
