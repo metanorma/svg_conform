@@ -21,8 +21,9 @@ RSpec.describe Eikogram::SvgConform::CoverageMeasured do
       expect(report.fetch("fuzz_skipped")).to eq(1)
       profile = report.fetch("profiles").fetch("svg_2_secure_static")
       expect(profile).to include("files_read" => 3, "parse_failures" => 1)
+      # Only minimal-full.svg's rect has a fill attribute checked by this profile.
       expect(profile.fetch("elements").fetch("rect")).to eq(
-        "seen" => 2, "checked" => 0, "errors" => 0, "warnings" => 0, "infos" => 0,
+        "seen" => 2, "checked" => 1, "errors" => 0, "warnings" => 0, "infos" => 0,
       )
       expect(profile.fetch("elements").fetch("script")).to include(
         "seen" => 1, "checked" => 1, "errors" => be_positive,

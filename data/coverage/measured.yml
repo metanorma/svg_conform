@@ -563,7 +563,7 @@ profiles:
     parse_failures: 1
     elements:
       a:
-        checked: 0
+        checked: 17
         errors: 0
         infos: 0
         seen: 17
@@ -587,25 +587,25 @@ profiles:
         seen: 1
         warnings: 0
       cc:Work:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 1
         warnings: 0
       circle:
-        checked: 0
+        checked: 93
         errors: 0
         infos: 0
         seen: 99
         warnings: 0
       clipPath:
-        checked: 0
+        checked: 6
         errors: 0
         infos: 0
         seen: 6
         warnings: 0
       custom:element:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 1
@@ -623,25 +623,25 @@ profiles:
         seen: 1
         warnings: 0
       dc:type:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 1
         warnings: 0
       defs:
-        checked: 0
+        checked: 2
         errors: 0
         infos: 0
         seen: 20
         warnings: 0
       desc:
-        checked: 0
+        checked: 3
         errors: 0
         infos: 0
         seen: 27
         warnings: 0
       ellipse:
-        checked: 0
+        checked: 10
         errors: 0
         infos: 0
         seen: 10
@@ -671,7 +671,7 @@ profiles:
         seen: 1
         warnings: 0
       font:
-        checked: 0
+        checked: 3
         errors: 0
         infos: 0
         seen: 3
@@ -683,7 +683,7 @@ profiles:
         seen: 3
         warnings: 0
       g:
-        checked: 0
+        checked: 138
         errors: 1
         infos: 0
         seen: 204
@@ -695,43 +695,43 @@ profiles:
         seen: 48
         warnings: 0
       image:
-        checked: 0
+        checked: 19
         errors: 0
         infos: 0
         seen: 19
         warnings: 0
       inkscape:layer:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 1
         warnings: 0
       line:
-        checked: 0
+        checked: 17
         errors: 0
         infos: 0
         seen: 17
         warnings: 0
       linearGradient:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 1
         warnings: 0
       link:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 1
         warnings: 0
       marker:
-        checked: 0
+        checked: 2
         errors: 0
         infos: 0
         seen: 2
         warnings: 0
       metadata:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 2
@@ -755,19 +755,19 @@ profiles:
         seen: 1
         warnings: 0
       path:
-        checked: 0
+        checked: 232
         errors: 0
         infos: 0
         seen: 244
         warnings: 0
       polygon:
-        checked: 0
+        checked: 19
         errors: 0
         infos: 0
         seen: 19
         warnings: 0
       polyline:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 1
@@ -779,7 +779,7 @@ profiles:
         seen: 1
         warnings: 0
       rect:
-        checked: 0
+        checked: 125
         errors: 0
         infos: 0
         seen: 151
@@ -803,289 +803,289 @@ profiles:
         seen: 91
         warnings: 0
       svg:a:
-        checked: 0
+        checked: 51
         errors: 0
         infos: 0
         seen: 209
         warnings: 0
       svg:animate:
-        checked: 0
+        checked: 115
         errors: 0
         infos: 0
         seen: 506
         warnings: 0
       svg:animateColor:
-        checked: 0
+        checked: 115
         errors: 0
         infos: 0
         seen: 506
         warnings: 0
       svg:animateMotion:
-        checked: 0
+        checked: 115
         errors: 0
         infos: 0
         seen: 506
         warnings: 0
       svg:animateTransform:
-        checked: 0
+        checked: 115
         errors: 0
         infos: 0
         seen: 506
         warnings: 0
       svg:animation:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:audio:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:circle:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:defs:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:desc:
-        checked: 0
+        checked: 447
         errors: 0
         infos: 0
         seen: 3584
         warnings: 0
       svg:discard:
-        checked: 0
+        checked: 223
         errors: 0
         infos: 0
         seen: 981
         warnings: 0
       svg:ellipse:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:font:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:font-face:
-        checked: 0
+        checked: 26
         errors: 0
         infos: 0
         seen: 106
         warnings: 0
       svg:font-face-src:
-        checked: 0
+        checked: 6
         errors: 0
         infos: 0
         seen: 26
         warnings: 0
       svg:font-face-uri:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 6
         warnings: 0
       svg:foreignObject:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:g:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:glyph:
-        checked: 0
+        checked: 5
         errors: 0
         infos: 0
         seen: 21
         warnings: 0
       svg:handler:
-        checked: 0
+        checked: 278
         errors: 0
         infos: 0
         seen: 1367
         warnings: 0
       svg:hkern:
-        checked: 0
+        checked: 5
         errors: 0
         infos: 0
         seen: 21
         warnings: 0
       svg:image:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:line:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:linearGradient:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:listener:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:metadata:
-        checked: 0
+        checked: 386
         errors: 0
         infos: 0
         seen: 3390
         warnings: 0
       svg:missing-glyph:
-        checked: 0
+        checked: 5
         errors: 0
         infos: 0
         seen: 21
         warnings: 0
       svg:mpath:
-        checked: 0
+        checked: 22
         errors: 0
         infos: 0
         seen: 115
         warnings: 0
       svg:path:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:polygon:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:polyline:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:prefetch:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:radialGradient:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:rect:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:script:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:set:
-        checked: 0
+        checked: 115
         errors: 0
         infos: 0
         seen: 506
         warnings: 0
       svg:solidColor:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:stop:
-        checked: 0
+        checked: 10
         errors: 0
         infos: 0
         seen: 42
         warnings: 0
       svg:svg:
-        checked: 0
+        checked: 7
         errors: 0
         infos: 0
         seen: 23
         warnings: 0
       svg:switch:
-        checked: 0
+        checked: 424
         errors: 0
         infos: 0
         seen: 3571
         warnings: 0
       svg:tbreak:
-        checked: 0
+        checked: 2
         errors: 0
         infos: 0
         seen: 9
         warnings: 0
       svg:text:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:textArea:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:title:
-        checked: 0
+        checked: 447
         errors: 0
         infos: 0
         seen: 3584
         warnings: 0
       svg:tspan:
-        checked: 0
+        checked: 39
         errors: 0
         infos: 0
         seen: 181
         warnings: 0
       svg:use:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:video:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       text:
-        checked: 0
+        checked: 49
         errors: 0
         infos: 0
         seen: 122
@@ -1097,7 +1097,7 @@ profiles:
         seen: 43
         warnings: 0
       tspan:
-        checked: 0
+        checked: 41
         errors: 0
         infos: 0
         seen: 106
@@ -1675,7 +1675,7 @@ profiles:
     parse_failures: 1
     elements:
       a:
-        checked: 0
+        checked: 12
         errors: 0
         infos: 0
         seen: 17
@@ -1705,7 +1705,7 @@ profiles:
         seen: 1
         warnings: 0
       circle:
-        checked: 0
+        checked: 6
         errors: 0
         infos: 0
         seen: 99
@@ -1747,13 +1747,13 @@ profiles:
         seen: 20
         warnings: 0
       desc:
-        checked: 0
+        checked: 3
         errors: 0
         infos: 0
         seen: 27
         warnings: 0
       ellipse:
-        checked: 0
+        checked: 4
         errors: 0
         infos: 0
         seen: 10
@@ -1795,7 +1795,7 @@ profiles:
         seen: 3
         warnings: 0
       g:
-        checked: 0
+        checked: 10
         errors: 0
         infos: 0
         seen: 204
@@ -1807,7 +1807,7 @@ profiles:
         seen: 48
         warnings: 0
       image:
-        checked: 0
+        checked: 19
         errors: 0
         infos: 0
         seen: 19
@@ -1819,7 +1819,7 @@ profiles:
         seen: 1
         warnings: 0
       line:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 17
@@ -1867,13 +1867,13 @@ profiles:
         seen: 1
         warnings: 0
       path:
-        checked: 0
+        checked: 128
         errors: 0
         infos: 0
         seen: 244
         warnings: 0
       polygon:
-        checked: 0
+        checked: 18
         errors: 0
         infos: 0
         seen: 19
@@ -1891,7 +1891,7 @@ profiles:
         seen: 1
         warnings: 0
       rect:
-        checked: 0
+        checked: 25
         errors: 0
         infos: 0
         seen: 151
@@ -1909,295 +1909,295 @@ profiles:
         seen: 4
         warnings: 0
       svg:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 91
         warnings: 0
       svg:a:
-        checked: 0
+        checked: 51
         errors: 0
         infos: 0
         seen: 209
         warnings: 0
       svg:animate:
-        checked: 0
+        checked: 115
         errors: 0
         infos: 0
         seen: 506
         warnings: 0
       svg:animateColor:
-        checked: 0
+        checked: 115
         errors: 0
         infos: 0
         seen: 506
         warnings: 0
       svg:animateMotion:
-        checked: 0
+        checked: 115
         errors: 0
         infos: 0
         seen: 506
         warnings: 0
       svg:animateTransform:
-        checked: 0
+        checked: 115
         errors: 0
         infos: 0
         seen: 506
         warnings: 0
       svg:animation:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:audio:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:circle:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:defs:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:desc:
-        checked: 0
+        checked: 447
         errors: 0
         infos: 0
         seen: 3584
         warnings: 0
       svg:discard:
-        checked: 0
+        checked: 223
         errors: 0
         infos: 0
         seen: 981
         warnings: 0
       svg:ellipse:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:font:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:font-face:
-        checked: 0
+        checked: 26
         errors: 0
         infos: 0
         seen: 106
         warnings: 0
       svg:font-face-src:
-        checked: 0
+        checked: 6
         errors: 0
         infos: 0
         seen: 26
         warnings: 0
       svg:font-face-uri:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 6
         warnings: 0
       svg:foreignObject:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:g:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:glyph:
-        checked: 0
+        checked: 5
         errors: 0
         infos: 0
         seen: 21
         warnings: 0
       svg:handler:
-        checked: 0
+        checked: 278
         errors: 0
         infos: 0
         seen: 1367
         warnings: 0
       svg:hkern:
-        checked: 0
+        checked: 5
         errors: 0
         infos: 0
         seen: 21
         warnings: 0
       svg:image:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:line:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:linearGradient:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:listener:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:metadata:
-        checked: 0
+        checked: 386
         errors: 0
         infos: 0
         seen: 3390
         warnings: 0
       svg:missing-glyph:
-        checked: 0
+        checked: 5
         errors: 0
         infos: 0
         seen: 21
         warnings: 0
       svg:mpath:
-        checked: 0
+        checked: 22
         errors: 0
         infos: 0
         seen: 115
         warnings: 0
       svg:path:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:polygon:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:polyline:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:prefetch:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:radialGradient:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:rect:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:script:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:set:
-        checked: 0
+        checked: 115
         errors: 0
         infos: 0
         seen: 506
         warnings: 0
       svg:solidColor:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:stop:
-        checked: 0
+        checked: 10
         errors: 0
         infos: 0
         seen: 42
         warnings: 0
       svg:svg:
-        checked: 0
+        checked: 7
         errors: 0
         infos: 0
         seen: 23
         warnings: 0
       svg:switch:
-        checked: 0
+        checked: 424
         errors: 0
         infos: 0
         seen: 3571
         warnings: 0
       svg:tbreak:
-        checked: 0
+        checked: 2
         errors: 0
         infos: 0
         seen: 9
         warnings: 0
       svg:text:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:textArea:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:title:
-        checked: 0
+        checked: 447
         errors: 0
         infos: 0
         seen: 3584
         warnings: 0
       svg:tspan:
-        checked: 0
+        checked: 39
         errors: 0
         infos: 0
         seen: 181
         warnings: 0
       svg:use:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:video:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       text:
-        checked: 0
+        checked: 10
         errors: 0
         infos: 0
         seen: 122
@@ -2215,7 +2215,7 @@ profiles:
         seen: 106
         warnings: 0
       use:
-        checked: 0
+        checked: 3
         errors: 0
         infos: 0
         seen: 58
@@ -2447,7 +2447,7 @@ profiles:
         seen: 1
         warnings: 0
       rect:
-        checked: 0
+        checked: 6
         errors: 7
         infos: 0
         seen: 151
@@ -2477,37 +2477,37 @@ profiles:
         seen: 209
         warnings: 0
       svg:animate:
-        checked: 0
+        checked: 115
         errors: 1771
         infos: 0
         seen: 506
         warnings: 0
       svg:animateColor:
-        checked: 0
+        checked: 115
         errors: 1771
         infos: 0
         seen: 506
         warnings: 0
       svg:animateMotion:
-        checked: 0
+        checked: 115
         errors: 1771
         infos: 0
         seen: 506
         warnings: 0
       svg:animateTransform:
-        checked: 0
+        checked: 115
         errors: 1771
         infos: 0
         seen: 506
         warnings: 0
       svg:animation:
-        checked: 0
+        checked: 21
         errors: 168
         infos: 0
         seen: 85
         warnings: 0
       svg:audio:
-        checked: 0
+        checked: 21
         errors: 168
         infos: 0
         seen: 85
@@ -2531,7 +2531,7 @@ profiles:
         seen: 3584
         warnings: 0
       svg:discard:
-        checked: 0
+        checked: 223
         errors: 223
         infos: 0
         seen: 981
@@ -2681,7 +2681,7 @@ profiles:
         seen: 85
         warnings: 0
       svg:set:
-        checked: 0
+        checked: 115
         errors: 1426
         infos: 0
         seen: 506
@@ -2747,7 +2747,7 @@ profiles:
         seen: 119
         warnings: 0
       svg:video:
-        checked: 0
+        checked: 21
         errors: 168
         infos: 0
         seen: 85
@@ -3899,7 +3899,7 @@ profiles:
     parse_failures: 1
     elements:
       a:
-        checked: 0
+        checked: 17
         errors: 4
         infos: 0
         seen: 17
@@ -3929,7 +3929,7 @@ profiles:
         seen: 1
         warnings: 0
       circle:
-        checked: 0
+        checked: 93
         errors: 0
         infos: 0
         seen: 99
@@ -3971,13 +3971,13 @@ profiles:
         seen: 20
         warnings: 0
       desc:
-        checked: 0
+        checked: 3
         errors: 0
         infos: 0
         seen: 27
         warnings: 0
       ellipse:
-        checked: 0
+        checked: 10
         errors: 0
         infos: 0
         seen: 10
@@ -4019,7 +4019,7 @@ profiles:
         seen: 3
         warnings: 0
       g:
-        checked: 0
+        checked: 13
         errors: 0
         infos: 0
         seen: 204
@@ -4031,7 +4031,7 @@ profiles:
         seen: 48
         warnings: 0
       image:
-        checked: 0
+        checked: 19
         errors: 13
         infos: 0
         seen: 19
@@ -4043,7 +4043,7 @@ profiles:
         seen: 1
         warnings: 0
       line:
-        checked: 0
+        checked: 17
         errors: 0
         infos: 0
         seen: 17
@@ -4055,7 +4055,7 @@ profiles:
         seen: 1
         warnings: 0
       link:
-        checked: 0
+        checked: 1
         errors: 1
         infos: 0
         seen: 1
@@ -4091,19 +4091,19 @@ profiles:
         seen: 1
         warnings: 0
       path:
-        checked: 0
+        checked: 215
         errors: 0
         infos: 0
         seen: 244
         warnings: 0
       polygon:
-        checked: 0
+        checked: 19
         errors: 0
         infos: 0
         seen: 19
         warnings: 0
       polyline:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 1
@@ -4115,7 +4115,7 @@ profiles:
         seen: 1
         warnings: 0
       rect:
-        checked: 0
+        checked: 121
         errors: 8
         infos: 0
         seen: 151
@@ -4133,61 +4133,61 @@ profiles:
         seen: 4
         warnings: 0
       svg:
-        checked: 0
+        checked: 1
         errors: 0
         infos: 0
         seen: 91
         warnings: 0
       svg:a:
-        checked: 0
+        checked: 51
         errors: 51
         infos: 0
         seen: 209
         warnings: 0
       svg:animate:
-        checked: 0
+        checked: 115
         errors: 1886
         infos: 0
         seen: 506
         warnings: 0
       svg:animateColor:
-        checked: 0
+        checked: 115
         errors: 1886
         infos: 0
         seen: 506
         warnings: 0
       svg:animateMotion:
-        checked: 0
+        checked: 115
         errors: 1886
         infos: 0
         seen: 506
         warnings: 0
       svg:animateTransform:
-        checked: 0
+        checked: 115
         errors: 1886
         infos: 0
         seen: 506
         warnings: 0
       svg:animation:
-        checked: 0
+        checked: 21
         errors: 189
         infos: 0
         seen: 85
         warnings: 0
       svg:audio:
-        checked: 0
+        checked: 21
         errors: 189
         infos: 0
         seen: 85
         warnings: 0
       svg:circle:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:defs:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
@@ -4199,13 +4199,13 @@ profiles:
         seen: 3584
         warnings: 0
       svg:discard:
-        checked: 0
+        checked: 223
         errors: 1427
         infos: 0
         seen: 981
         warnings: 0
       svg:ellipse:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
@@ -4229,19 +4229,19 @@ profiles:
         seen: 26
         warnings: 0
       svg:font-face-uri:
-        checked: 0
+        checked: 1
         errors: 1
         infos: 0
         seen: 6
         warnings: 0
       svg:foreignObject:
-        checked: 0
+        checked: 21
         errors: 21
         infos: 0
         seen: 85
         warnings: 0
       svg:g:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
@@ -4253,7 +4253,7 @@ profiles:
         seen: 21
         warnings: 0
       svg:handler:
-        checked: 0
+        checked: 278
         errors: 278
         infos: 0
         seen: 1367
@@ -4265,19 +4265,19 @@ profiles:
         seen: 21
         warnings: 0
       svg:image:
-        checked: 0
+        checked: 21
         errors: 21
         infos: 0
         seen: 85
         warnings: 0
       svg:line:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:linearGradient:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
@@ -4301,79 +4301,79 @@ profiles:
         seen: 21
         warnings: 0
       svg:mpath:
-        checked: 0
+        checked: 22
         errors: 137
         infos: 0
         seen: 115
         warnings: 0
       svg:path:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:polygon:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:polyline:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:prefetch:
-        checked: 0
+        checked: 21
         errors: 21
         infos: 0
         seen: 85
         warnings: 0
       svg:radialGradient:
-        checked: 0
+        checked: 21
         errors: 0
         infos: 0
         seen: 85
         warnings: 0
       svg:rect:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:script:
-        checked: 0
+        checked: 21
         errors: 106
         infos: 0
         seen: 85
         warnings: 0
       svg:set:
-        checked: 0
+        checked: 115
         errors: 1541
         infos: 0
         seen: 506
         warnings: 0
       svg:solidColor:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:stop:
-        checked: 0
+        checked: 10
         errors: 0
         infos: 0
         seen: 42
         warnings: 0
       svg:svg:
-        checked: 0
+        checked: 7
         errors: 0
         infos: 0
         seen: 23
         warnings: 0
       svg:switch:
-        checked: 0
+        checked: 424
         errors: 0
         infos: 0
         seen: 3571
@@ -4385,13 +4385,13 @@ profiles:
         seen: 9
         warnings: 0
       svg:text:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
         warnings: 0
       svg:textArea:
-        checked: 0
+        checked: 33
         errors: 0
         infos: 0
         seen: 119
@@ -4403,25 +4403,25 @@ profiles:
         seen: 3584
         warnings: 0
       svg:tspan:
-        checked: 0
+        checked: 39
         errors: 0
         infos: 0
         seen: 181
         warnings: 0
       svg:use:
-        checked: 0
+        checked: 33
         errors: 33
         infos: 0
         seen: 119
         warnings: 0
       svg:video:
-        checked: 0
+        checked: 21
         errors: 189
         infos: 0
         seen: 85
         warnings: 0
       text:
-        checked: 0
+        checked: 45
         errors: 0
         infos: 0
         seen: 122
@@ -4433,13 +4433,13 @@ profiles:
         seen: 43
         warnings: 0
       tspan:
-        checked: 0
+        checked: 41
         errors: 0
         infos: 0
         seen: 106
         warnings: 0
       use:
-        checked: 0
+        checked: 58
         errors: 2
         infos: 0
         seen: 58
