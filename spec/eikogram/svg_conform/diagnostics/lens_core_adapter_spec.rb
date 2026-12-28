@@ -99,6 +99,19 @@ RSpec.describe Eikogram::SvgConform::Diagnostics::LensCoreAdapter do
     end
 
     %i[sax dom].each do |mode|
+      it "counts external references using an alternate XLink prefix in #{mode} mode" do
+        svg = <<~SVG
+          <svg xmlns="http://www.w3.org/2000/svg" xmlns:ref="http://www.w3.org/1999/xlink">
+            <image ref:href="http://example.com/a.png"/>
+            <image ref:href="#local"/>
+            <image ref:title="title"/>
+          </svg>
+        SVG
+        counts = file_counts(svg, mode: mode, profile: :svg_2_secure_static)
+
+        expect(counts.fetch("image")).to include("seen" => 3, "checked" => 2, "errors" => 1)
+      end
+
       it "counts a group checked only by its namespaced attribute in #{mode} mode" do
         svg = '<svg xmlns:lucid="lucid" viewBox="0 0 1 1"><g lucid:page-tab-id="0"/><g/></svg>'
         counts = file_counts(svg, mode: mode, profile: :lucid_fix)

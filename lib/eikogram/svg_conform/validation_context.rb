@@ -293,6 +293,7 @@ module Eikogram
       def prepare_element_coverage
         @covered_elements = Set.new
         @covered_attributes = Set.new
+        @covered_local_attributes = Set.new
         @attribute_patterns = []
         @namespace_rules = []
 
@@ -315,9 +316,13 @@ module Eikogram
       end
 
       def prepare_attribute_coverage(requirement, coverage)
-        @covered_attributes.merge(Array(coverage[:attributes]))
+        attributes = Array(coverage[:attributes])
+        @covered_attributes.merge(attributes)
         # Pattern syntax depends on the rule. CSS properties are covered by style.
         case requirement
+        when Requirements::ExternalReferencesRequirement
+          # External references match the local name regardless of the XML prefix.
+          @covered_local_attributes.merge(attributes)
         when Requirements::ProcessingFeaturesRequirement
           @attribute_patterns.concat(coverage[:attribute_patterns].map { |pattern| Regexp.new(pattern) })
         when Requirements::NamespaceAttributesRequirement
@@ -329,6 +334,7 @@ module Eikogram
         return true if @covered_attributes.include?(name)
         return true if @attribute_patterns.any? { |pattern| pattern.match?(name) }
         return false unless name.include?(":") && !name.start_with?("xmlns:")
+        return true if @covered_local_attributes.include?(name.split(":").last)
 
         @namespace_rules.any? do |rule|
           exempt = rule.exempt_elements
