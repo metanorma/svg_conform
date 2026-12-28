@@ -1,0 +1,1029 @@
+---
+version: 0.2.17
+profiles:
+  base:
+    summary:
+      requirements: 3
+      covered_requirements: 3
+      document_scope: 0
+      elements: 1
+      attributes: 2
+      attribute_patterns: 4
+    matrix:
+      namespace:
+        type: NamespaceRequirement
+        coverage:
+          elements: []
+          attributes:
+          - xmlns
+          attribute_patterns:
+          - "{http://www.w3.org/2000/svg}*"
+          scope: element-namespace
+      namespace_attributes:
+        type: NamespaceAttributesRequirement
+        coverage:
+          elements: []
+          attributes: []
+          attribute_patterns:
+          - "{http://www.w3.org/2000/svg}*"
+          - "{http://www.w3.org/1999/xlink}*"
+          - "{http://www.w3.org/XML/1998/namespace}*"
+          - "{}*"
+          scope: namespace-allowlist
+      viewbox_required:
+        type: ViewboxRequiredRequirement
+        coverage:
+          elements:
+          - svg
+          attributes:
+          - viewBox
+          attribute_patterns: []
+          scope: root-element
+  lucid_fix:
+    summary:
+      requirements: 3
+      covered_requirements: 3
+      document_scope: 0
+      elements: 2
+      attributes: 13
+      attribute_patterns: 1
+    matrix:
+      invalid_id_references:
+        type: InvalidIdReferencesRequirement
+        coverage:
+          elements:
+          - use
+          attributes:
+          - id
+          - href
+          - xlink:href
+          - style
+          - clip-path
+          - mask
+          - filter
+          - marker-start
+          - marker-mid
+          - marker-end
+          - fill
+          - stroke
+          attribute_patterns: []
+          scope: references
+      namespace_attributes_requirement:
+        type: NamespaceAttributesRequirement
+        coverage:
+          elements: []
+          attributes: []
+          attribute_patterns:
+          - "{lucid}*"
+          scope: namespace-denylist
+      viewbox_required:
+        type: ViewboxRequiredRequirement
+        coverage:
+          elements:
+          - svg
+          attributes:
+          - viewBox
+          attribute_patterns: []
+          scope: root-element
+  metanorma-sample:
+    summary:
+      requirements: 12
+      covered_requirements: 12
+      document_scope: 0
+      elements: 34
+      attributes: 115
+      attribute_patterns: 5
+    matrix:
+      allowed_elements:
+        type: AllowedElementsRequirement
+        coverage:
+          elements:
+          - svg
+          - desc
+          - title
+          - path
+          - rect
+          - circle
+          - line
+          - ellipse
+          - polyline
+          - polygon
+          - solidColor
+          - textArea
+          - text
+          - g
+          - defs
+          - clipPath
+          - linearGradient
+          - radialGradient
+          - stop
+          - pattern
+          - marker
+          - mask
+          - filter
+          - style
+          - use
+          - a
+          - tspan
+          - tbreak
+          - image
+          attributes:
+          - version
+          - baseProfile
+          - width
+          - viewBox
+          - preserveAspectRatio
+          - snapshotTime
+          - height
+          - id
+          - role
+          - break
+          - color-rendering
+          - fill-rule
+          - overflow
+          - data-name
+          - clip-path
+          - mask
+          - contentStyleType
+          - zoomAndPan
+          - shape-rendering
+          - text-rendering
+          - buffered-rendering
+          - visibility
+          - base
+          - lang
+          - class
+          - rel
+          - rev
+          - typeof
+          - content
+          - datatype
+          - resource
+          - about
+          - property
+          - space
+          - d
+          - pathLength
+          - stroke-miterlimit
+          - fill
+          - style
+          - transform
+          - font-size
+          - marker-start
+          - marker-mid
+          - marker-end
+          - clip-rule
+          - opacity
+          - x
+          - "y"
+          - rx
+          - ry
+          - cx
+          - cy
+          - r
+          - x1
+          - y1
+          - x2
+          - y2
+          - points
+          - auto
+          - rotate
+          - font-stretch
+          - writing-mode
+          - text-decoration
+          - textLength
+          - lengthAdjust
+          - label
+          - clipPathUnits
+          - gradientUnits
+          - gradientTransform
+          - spreadMethod
+          - href
+          - xlink:href
+          - fx
+          - fy
+          - fr
+          - offset
+          - stop-color
+          - stop-opacity
+          - patternUnits
+          - patternContentUnits
+          - patternTransform
+          - markerUnits
+          - refX
+          - refY
+          - markerWidth
+          - markerHeight
+          - orient
+          - maskUnits
+          - maskContentUnits
+          - filterUnits
+          - primitiveUnits
+          - type
+          - media
+          - title
+          - target
+          - letter-spacing
+          attribute_patterns:
+          - on*
+          scope: document
+      forbidden_content:
+        type: ForbiddenContentRequirement
+        coverage:
+          elements:
+          - script
+          - audio
+          - video
+          - set
+          attributes:
+          - onload
+          - onclick
+          - onkeydown
+          - onkeyup
+          - onkeypress
+          attribute_patterns: []
+          scope: document
+      id_collection:
+        type: IdCollectionRequirement
+        coverage:
+          elements: []
+          attributes:
+          - id
+          attribute_patterns: []
+          scope: references
+      id_references:
+        type: IdReferenceRequirement
+        coverage:
+          elements: []
+          attributes:
+          - id
+          - style
+          - href
+          - xlink:href
+          - fill
+          - stroke
+          - marker-start
+          - marker-mid
+          - marker-end
+          - clip-path
+          - mask
+          - filter
+          - for
+          - aria-labelledby
+          - aria-describedby
+          - aria-controls
+          - aria-owns
+          attribute_patterns: []
+          scope: references
+      link_validation:
+        type: LinkValidationRequirement
+        coverage:
+          elements: []
+          attributes:
+          - href
+          - xlink:href
+          - src
+          - action
+          - formaction
+          - cite
+          - longdesc
+          - usemap
+          attribute_patterns: []
+          scope: references
+      namespace_attributes:
+        type: NamespaceAttributesRequirement
+        coverage:
+          elements: []
+          attributes: []
+          attribute_patterns:
+          - "{http://www.w3.org/2000/svg}*"
+          - "{http://www.w3.org/1999/xlink}*"
+          - "{http://www.w3.org/XML/1998/namespace}*"
+          - "{}*"
+          scope: namespace-allowlist
+      namespace_validation:
+        type: NamespaceRequirement
+        coverage:
+          elements: []
+          attributes:
+          - xmlns
+          attribute_patterns:
+          - "{http://www.w3.org/2000/svg}*"
+          - "{}*"
+          scope: element-namespace
+      no_external_css:
+        type: NoExternalCssRequirement
+        coverage:
+          elements:
+          - style
+          - link
+          attributes:
+          - style
+          - rel
+          - href
+          attribute_patterns: []
+          scope: external-resources
+      no_external_fonts:
+        type: NoExternalFontsRequirement
+        coverage:
+          elements:
+          - style
+          attributes:
+          - style
+          attribute_patterns: []
+          scope: external-resources
+      no_external_images:
+        type: NoExternalImagesRequirement
+        coverage:
+          elements:
+          - image
+          attributes:
+          - href
+          - xlink:href
+          - style
+          attribute_patterns: []
+          scope: external-resources
+      text_as_path:
+        type: TextAsPathRequirement
+        coverage:
+          elements:
+          - text
+          - image
+          - path
+          attributes:
+          - d
+          attribute_patterns: []
+          scope: text-as-path
+      viewbox_required:
+        type: ViewboxRequiredRequirement
+        coverage:
+          elements:
+          - svg
+          attributes:
+          - viewBox
+          attribute_patterns: []
+          scope: root-element
+  no_external_css:
+    summary:
+      requirements: 1
+      covered_requirements: 1
+      document_scope: 0
+      elements: 2
+      attributes: 3
+      attribute_patterns: 0
+    matrix:
+      no_external_css:
+        type: NoExternalCssRequirement
+        coverage:
+          elements:
+          - style
+          - link
+          attributes:
+          - style
+          - rel
+          - href
+          attribute_patterns: []
+          scope: external-resources
+  svg_1_1_full_static:
+    summary:
+      requirements: 7
+      covered_requirements: 1
+      document_scope: 6
+      elements: 8
+      attributes: 31
+      attribute_patterns: 0
+    matrix:
+      svg11.document.css2:
+        type: Svg11DocumentRequirement
+        coverage:
+          elements: []
+          attributes: []
+          attribute_patterns: []
+          scope: document
+      svg11.document.grammar:
+        type: Svg11DocumentRequirement
+        coverage:
+          elements: []
+          attributes: []
+          attribute_patterns: []
+          scope: document
+      svg11.document.root:
+        type: Svg11DocumentRequirement
+        coverage:
+          elements: []
+          attributes: []
+          attribute_patterns: []
+          scope: document
+      svg11.document.version:
+        type: Svg11DocumentRequirement
+        coverage:
+          elements: []
+          attributes: []
+          attribute_patterns: []
+          scope: document
+      svg11.document.xml:
+        type: Svg11DocumentRequirement
+        coverage:
+          elements: []
+          attributes: []
+          attribute_patterns: []
+          scope: document
+      svg11.document.xml_stylesheet:
+        type: Svg11DocumentRequirement
+        coverage:
+          elements: []
+          attributes: []
+          attribute_patterns: []
+          scope: document
+      svg11.processing:
+        type: ProcessingFeaturesRequirement
+        coverage:
+          elements:
+          - script
+          - animate
+          - animateColor
+          - animateMotion
+          - animateTransform
+          - set
+          - mpath
+          - cursor
+          attributes:
+          - onabort
+          - onerror
+          - onload
+          - onresize
+          - onscroll
+          - onunload
+          - onzoom
+          - begin
+          - end
+          - dur
+          - min
+          - max
+          - restart
+          - repeatCount
+          - repeatDur
+          - calcMode
+          - keyTimes
+          - keySplines
+          - onbegin
+          - onend
+          - onrepeat
+          - onactivate
+          - onclick
+          - onfocusin
+          - onfocusout
+          - onmousedown
+          - onmousemove
+          - onmouseout
+          - onmouseover
+          - onmouseup
+          - cursor
+          attribute_patterns: []
+          scope: document
+  svg_1_2_rfc:
+    summary:
+      requirements: 11
+      covered_requirements: 11
+      document_scope: 0
+      elements: 27
+      attributes: 86
+      attribute_patterns: 44
+    matrix:
+      allowed_elements:
+        type: AllowedElementsRequirement
+        coverage:
+          elements:
+          - svg
+          - desc
+          - title
+          - path
+          - rect
+          - circle
+          - line
+          - ellipse
+          - polyline
+          - polygon
+          - solidColor
+          - textArea
+          - text
+          - g
+          - defs
+          - use
+          - a
+          - tspan
+          - tbreak
+          attributes:
+          - version
+          - baseProfile
+          - width
+          - viewBox
+          - preserveAspectRatio
+          - snapshotTime
+          - height
+          - id
+          - role
+          - break
+          - color-rendering
+          - fill-rule
+          - shape-rendering
+          - text-rendering
+          - buffered-rendering
+          - visibility
+          - base
+          - lang
+          - class
+          - rel
+          - rev
+          - typeof
+          - content
+          - datatype
+          - resource
+          - about
+          - property
+          - space
+          - d
+          - pathLength
+          - stroke-miterlimit
+          - fill
+          - style
+          - transform
+          - font-size
+          - x
+          - "y"
+          - rx
+          - ry
+          - cx
+          - cy
+          - r
+          - x1
+          - y1
+          - x2
+          - y2
+          - points
+          - auto
+          - rotate
+          - label
+          - href
+          - xlink:href
+          - target
+          attribute_patterns: []
+          scope: document
+      color_restrictions:
+        type: ColorRestrictionsRequirement
+        coverage:
+          elements: []
+          attributes:
+          - fill
+          - stroke
+          - color
+          - stop-color
+          - flood-color
+          - lighting-color
+          - style
+          attribute_patterns:
+          - style:fill
+          - style:stroke
+          - style:color
+          - style:stop-color
+          - style:flood-color
+          - style:lighting-color
+          scope: color-restriction
+      font_family:
+        type: FontFamilyRequirement
+        coverage:
+          elements: []
+          attributes:
+          - font-family
+          attribute_patterns: []
+          scope: font-family
+      forbidden_content:
+        type: ForbiddenContentRequirement
+        coverage:
+          elements:
+          - script
+          - audio
+          - video
+          - animation
+          - animateColor
+          - animateMotion
+          - animateTransform
+          - set
+          attributes:
+          - onload
+          - onclick
+          - onmouseover
+          - onmouseout
+          - onfocus
+          - onblur
+          - onkeydown
+          - onkeyup
+          - onkeypress
+          attribute_patterns: []
+          scope: document
+      id_references:
+        type: IdReferenceRequirement
+        coverage:
+          elements: []
+          attributes:
+          - id
+          - style
+          - href
+          - xlink:href
+          - fill
+          - stroke
+          - marker-start
+          - marker-mid
+          - marker-end
+          - clip-path
+          - mask
+          - filter
+          - for
+          - aria-labelledby
+          - aria-describedby
+          - aria-controls
+          - aria-owns
+          attribute_patterns: []
+          scope: references
+      link_validation:
+        type: LinkValidationRequirement
+        coverage:
+          elements: []
+          attributes:
+          - href
+          - xlink:href
+          - src
+          - action
+          - formaction
+          - cite
+          - longdesc
+          - usemap
+          attribute_patterns: []
+          scope: references
+      namespace_attributes:
+        type: NamespaceAttributesRequirement
+        coverage:
+          elements: []
+          attributes: []
+          attribute_patterns:
+          - "{http://www.w3.org/2000/svg}*"
+          - "{http://www.w3.org/1999/xlink}*"
+          - "{http://www.w3.org/XML/1998/namespace}*"
+          - "{}*"
+          scope: namespace-allowlist
+      namespace_validation:
+        type: NamespaceRequirement
+        coverage:
+          elements: []
+          attributes:
+          - xmlns
+          attribute_patterns:
+          - "{http://www.w3.org/2000/svg}*"
+          - "{}*"
+          scope: element-namespace
+      style:
+        type: StyleRequirement
+        coverage:
+          elements: []
+          attributes:
+          - style
+          attribute_patterns:
+          - style:font-family
+          - style:font-weight
+          - style:font-style
+          - style:font-variant
+          - style:font-size
+          - style:direction
+          - style:unicode-bidi
+          - style:text-anchor
+          - style:line-increment
+          - style:text-align
+          - style:display-align
+          - style:fill
+          - style:fill-rule
+          - style:fill-opacity
+          - style:stroke
+          - style:stroke-width
+          - style:stroke-linecap
+          - style:stroke-linejoin
+          - style:stroke-miterlimit
+          - style:stroke-dasharray
+          - style:stroke-dashoffset
+          - style:stroke-opacity
+          - style:color
+          - style:solid-color
+          - style:solid-opacity
+          - style:stop-color
+          - style:stop-opacity
+          - style:display
+          - style:visibility
+          - style:image-rendering
+          - style:color-rendering
+          - style:shape-rendering
+          - style:text-rendering
+          - style:buffered-rendering
+          - style:vector-effect
+          - style:viewport-fill
+          - style:viewport-fill-opacity
+          scope: style-allowlist
+      style_promotion:
+        type: StylePromotionRequirement
+        coverage:
+          elements: []
+          attributes:
+          - style
+          attribute_patterns:
+          - style:fill
+          - style:stroke
+          - style:stroke-width
+          - style:stroke-opacity
+          - style:stroke-linecap
+          - style:stroke-linejoin
+          - style:fill-opacity
+          - style:fill-rule
+          - style:text-anchor
+          - style:font-family
+          - style:font-size
+          - style:font-weight
+          - style:font-style
+          - style:opacity
+          - style:visibility
+          - style:display
+          scope: style-promotion
+      viewbox_required:
+        type: ViewboxRequiredRequirement
+        coverage:
+          elements:
+          - svg
+          attributes:
+          - viewBox
+          attribute_patterns: []
+          scope: root-element
+  svg_1_2_rfc_with_rdf:
+    summary:
+      requirements: 7
+      covered_requirements: 7
+      document_scope: 0
+      elements: 27
+      attributes: 69
+      attribute_patterns: 15
+    matrix:
+      allowed_elements:
+        type: AllowedElementsRequirement
+        coverage:
+          elements:
+          - svg
+          - desc
+          - title
+          - path
+          - rect
+          - circle
+          - line
+          - ellipse
+          - polyline
+          - polygon
+          - solidColor
+          - textArea
+          - text
+          - g
+          - defs
+          - use
+          - a
+          - tspan
+          - tbreak
+          attributes:
+          - version
+          - baseProfile
+          - width
+          - viewBox
+          - preserveAspectRatio
+          - snapshotTime
+          - height
+          - id
+          - role
+          - break
+          - color-rendering
+          - fill-rule
+          - shape-rendering
+          - text-rendering
+          - buffered-rendering
+          - visibility
+          - base
+          - lang
+          - class
+          - rel
+          - rev
+          - typeof
+          - content
+          - datatype
+          - resource
+          - about
+          - property
+          - space
+          - d
+          - pathLength
+          - stroke-miterlimit
+          - fill
+          - style
+          - transform
+          - font-size
+          - x
+          - "y"
+          - rx
+          - ry
+          - cx
+          - cy
+          - r
+          - x1
+          - y1
+          - x2
+          - y2
+          - points
+          - auto
+          - rotate
+          - label
+          - href
+          - xlink:href
+          - target
+          attribute_patterns: []
+          scope: document
+      color_restrictions:
+        type: ColorRestrictionsRequirement
+        coverage:
+          elements: []
+          attributes:
+          - fill
+          - stroke
+          - color
+          - stop-color
+          - flood-color
+          - lighting-color
+          - style
+          attribute_patterns:
+          - style:fill
+          - style:stroke
+          - style:color
+          - style:stop-color
+          - style:flood-color
+          - style:lighting-color
+          scope: color-restriction
+      font_family:
+        type: FontFamilyRequirement
+        coverage:
+          elements: []
+          attributes:
+          - font-family
+          attribute_patterns: []
+          scope: font-family
+      forbidden_content:
+        type: ForbiddenContentRequirement
+        coverage:
+          elements:
+          - script
+          - audio
+          - video
+          - animation
+          - animateColor
+          - animateMotion
+          - animateTransform
+          - set
+          attributes:
+          - onload
+          - onclick
+          - onmouseover
+          - onmouseout
+          - onfocus
+          - onblur
+          - onkeydown
+          - onkeyup
+          - onkeypress
+          attribute_patterns: []
+          scope: document
+      namespace_attributes:
+        type: NamespaceAttributesRequirement
+        coverage:
+          elements: []
+          attributes: []
+          attribute_patterns:
+          - "{http://www.w3.org/2000/svg}*"
+          - "{http://www.w3.org/1999/xlink}*"
+          - "{http://www.w3.org/XML/1998/namespace}*"
+          - "{}*"
+          scope: namespace-allowlist
+      namespace_validation:
+        type: NamespaceRequirement
+        coverage:
+          elements: []
+          attributes:
+          - xmlns
+          attribute_patterns:
+          - "{http://www.w3.org/2000/svg}*"
+          - "{}*"
+          - "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}*"
+          - "{http://creativecommons.org/ns#}*"
+          - "{http://purl.org/dc/elements/1.1/}*"
+          - "{http://purl.org/dc/dcmitype/}*"
+          - "{http://www.w3.org/2000/01/rdf-schema#}*"
+          scope: element-namespace
+      viewbox_required:
+        type: ViewboxRequiredRequirement
+        coverage:
+          elements:
+          - svg
+          attributes:
+          - viewBox
+          attribute_patterns: []
+          scope: root-element
+  svg_2_secure_static:
+    summary:
+      requirements: 2
+      covered_requirements: 2
+      document_scope: 0
+      elements: 10
+      attributes: 56
+      attribute_patterns: 3
+    matrix:
+      svg2.secure_static.external_reference:
+        type: ExternalReferencesRequirement
+        coverage:
+          elements:
+          - style
+          attributes:
+          - href
+          - xlink:href
+          - style
+          - fill
+          - stroke
+          - filter
+          - clip-path
+          - mask
+          - marker-start
+          - marker-mid
+          - marker-end
+          - cursor
+          attribute_patterns: []
+          scope: external-resources
+      svg2.secure_static.processing:
+        type: ProcessingFeaturesRequirement
+        coverage:
+          elements:
+          - script
+          - animate
+          - animateColor
+          - animateMotion
+          - animateTransform
+          - set
+          - mpath
+          - discard
+          - cursor
+          attributes:
+          - onabort
+          - onerror
+          - onload
+          - onresize
+          - onscroll
+          - onunload
+          - onzoom
+          - begin
+          - end
+          - dur
+          - min
+          - max
+          - restart
+          - repeatCount
+          - repeatDur
+          - calcMode
+          - keyTimes
+          - keySplines
+          - onbegin
+          - onend
+          - onrepeat
+          - onactivate
+          - onauxclick
+          - onblur
+          - onclick
+          - ondblclick
+          - onfocus
+          - onfocusin
+          - onfocusout
+          - onkeydown
+          - onkeypress
+          - onkeyup
+          - onmousedown
+          - onmouseenter
+          - onmouseleave
+          - onmousemove
+          - onmouseout
+          - onmouseover
+          - onmouseup
+          - onwheel
+          - ontouchstart
+          - ontouchend
+          - ontouchmove
+          - ontouchcancel
+          - cursor
+          attribute_patterns:
+          - "\\Aanimation(-.+)?\\z"
+          - "\\Atransition(-.+)?\\z"
+          - "\\Aon.+\\z"
+          scope: document

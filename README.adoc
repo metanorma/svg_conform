@@ -537,6 +537,7 @@ Summary
 * link:docs/cli_guide.adoc[CLI Guide] - Comprehensive command-line usage
 * link:docs/api_reference.adoc[API Reference] - Complete Ruby API documentation
 * link:docs/profiles.adoc[Profile Documentation] - Profile system and built-in profiles
+* link:docs/coverage.adoc[Profile Coverage] - Per-release counters and requirement matrices
 * link:docs/requirements.adoc[Requirements Reference] - All validation requirements
 * link:docs/remediation.adoc[Remediation Reference] - All automatic remediations
 * link:docs/reference_manifest.adoc[Reference Manifest] - ID and reference tracking

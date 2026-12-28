@@ -1,0 +1,43 @@
+= Profile coverage by release
+
+link:../data/coverage/profiles.yml[The coverage report] records the gem
+`version` and every profile shipped in `config/profiles/`. Compare the file
+between release tags to see which declarations changed.
+
+Each entry under `profiles` has a `summary` and a `matrix`. The matrix lists
+each requirement ID, its type and the coverage declared by the requirement.
+Profile names and requirement IDs are sorted. Lists retain their declared order.
+
+== Reading the counters
+
+`Eikogram::SvgConform::CoverageMatrix.summary(profile)` returns the same
+counters as the profile's `summary`.
+
+* `requirements` counts the requirements in the matrix.
+* `covered_requirements` counts requirements that declare at least one
+  element, attribute or attribute pattern. Each requirement counts once.
+* `document_scope` counts requirements with all three lists empty.
+  The matrix preserves the original scope label, which can also be
+  `document` for a rule that lists specific names.
+* `elements`, `attributes` and `attribute_patterns` count distinct strings
+  in each list across the profile. Patterns are counted as written.
+
+For example, two checks that both list `viewBox` contribute one distinct
+attribute. The counters describe what the profile checks, including names
+it forbids. They do not measure how many documents pass validation.
+
+== Preparing a release
+
+After bumping the gem version or changing profiles or coverage declarations,
+run these commands from the repository root.
+
+[source,shell]
+----
+bundle exec rake coverage:write
+git diff -- data/coverage/profiles.yml
+bundle exec rake coverage:check
+----
+
+Review the counters and matrix changes and commit `data/coverage/profiles.yml`
+with the release. The check regenerates the report in memory and fails if
+the file is missing or differs, including when only the version changed.
