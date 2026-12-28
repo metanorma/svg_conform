@@ -12,7 +12,7 @@ RSpec.describe ConformanceMetrics do
 
   it "matches the committed measurement byte for byte when regenerated" do
     expect(described_class.json).to eq(File.read(committed_path)),
-                                        "data/conformance_metrics.json is stale; run `rake conformance:metrics`"
+                                    "data/conformance_metrics.json is stale; run `rake conformance:metrics`"
   end
 
   it "measures every shipped profile once, ordered by name" do
