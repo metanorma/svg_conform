@@ -30,17 +30,17 @@ RSpec.describe ConformanceMetrics do
   it "derives every percentage from its published counts" do
     measured.fetch("profiles").each do |row|
       expected_registered = (100.0 * row.fetch("registered") / row.fetch("rules")).round(1)
-      expect(row.fetch("registered_percent"), row.fetch("profile")).to eq(expected_registered)
+      expect(row.fetch("registered_percent")).to eq(expected_registered)
 
       deltas = row.fetch("svg2_deltas")
       expected_delta = (100.0 * deltas.fetch("addressed") / deltas.fetch("in_scope")).round(1)
-      expect(deltas.fetch("percent"), row.fetch("profile")).to eq(expected_delta)
+      expect(deltas.fetch("percent")).to eq(expected_delta)
 
       fixtures = row.fetch("fixtures")
       next if fixtures.nil?
 
       expected_fixture = (100.0 * fixtures.fetch("passed") / fixtures.fetch("total")).round(1)
-      expect(fixtures.fetch("percent"), row.fetch("profile")).to eq(expected_fixture)
+      expect(fixtures.fetch("percent")).to eq(expected_fixture)
       expect(fixtures.fetch("passed")).to be <= fixtures.fetch("total")
     end
   end
@@ -52,7 +52,7 @@ RSpec.describe ConformanceMetrics do
         categories = requirement.respond_to?(:categories) ? Array(requirement.categories) : []
         categories.empty? ? 1 : categories.size
       end
-      expect(row.fetch("rules"), row.fetch("profile")).to eq(rules)
+      expect(row.fetch("rules")).to eq(rules)
       expect(row.fetch("registered")).to be <= rules
     end
   end
@@ -62,9 +62,9 @@ RSpec.describe ConformanceMetrics do
       root = File.join(described_class::FIXTURES, row.fetch("profile"))
       if File.directory?(root)
         total = Dir.glob(File.join(root, "{valid,invalid}", "*.svg")).size
-        expect(row.fetch("fixtures").fetch("total"), row.fetch("profile")).to eq(total)
+        expect(row.fetch("fixtures").fetch("total")).to eq(total)
       else
-        expect(row.fetch("fixtures"), row.fetch("profile")).to be_nil
+        expect(row.fetch("fixtures")).to be_nil
       end
     end
   end
