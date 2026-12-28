@@ -129,7 +129,7 @@ module Eikogram
 
         @coverage_tally ||= LensCore::Coverage::Tally.new(unit: "element")
         @coverage_tally.seen(name)
-        return unless @covers_all_elements || @covered_elements.include?(name) ||
+        return unless covered_element?(name) ||
           attribute_names.any? { |attribute| covered_attribute?(name, attribute) }
 
         @coverage_tally.checked(name)
@@ -290,8 +290,16 @@ module Eikogram
 
       private
 
+      def covered_element?(name)
+        return true if @covers_all_elements || @covered_elements.include?(name)
+        return false if @covered_local_names.empty?
+
+        @covered_local_names.include?(name.rpartition(":").last)
+      end
+
       def prepare_element_coverage
         @covered_elements = Set.new
+        @covered_local_names = Set.new
         @covered_attributes = Set.new
         @covered_local_attributes = Set.new
         @attribute_patterns = []
@@ -310,7 +318,12 @@ module Eikogram
             break
           end
 
-          @covered_elements.merge(elements)
+          case requirement
+          when Requirements::ProcessingFeaturesRequirement, Requirements::ExternalReferencesRequirement
+            @covered_local_names.merge(elements)
+          else
+            @covered_elements.merge(elements)
+          end
           prepare_attribute_coverage(requirement, coverage)
         end
       end
