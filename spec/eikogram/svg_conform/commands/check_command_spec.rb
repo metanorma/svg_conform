@@ -21,10 +21,10 @@ RSpec.describe Eikogram::SvgConform::Commands::Check do
     SVG
   end
 
-  def run_batch(files, directory, fix: false)
+  def run_batch(files, directory, fix: false, profile: "svg_1_2_rfc")
     report_path = File.join(directory, "report.json")
     options = {
-      profile: "svg_1_2_rfc",
+      profile: profile,
       quiet: true,
       fix: fix,
       output_dir: directory,
@@ -39,6 +39,25 @@ RSpec.describe Eikogram::SvgConform::Commands::Check do
   end
 
   describe "#execute" do
+    let(:filenames) { %w[first.svg second.svg] }
+
+    { "base" => 2, "lucid_fix" => 0 }.each do |profile, checked_rects|
+      it "sums seen and checked counts for #{profile} without an element allowlist" do
+        Dir.mktmpdir do |directory|
+          files = filenames.map do |name|
+            path = File.join(directory, name)
+            File.write(path, valid_svg)
+            path
+          end
+
+          report = run_batch(files, directory, profile: profile)
+          counts = report.fetch("coverage").fetch("counts")
+          expect(counts.fetch("svg")).to include("seen" => 2, "checked" => 2)
+          expect(counts.fetch("rect")).to include("seen" => 2, "checked" => checked_rects)
+        end
+      end
+    end
+
     it "keeps initial coverage when malformed input raises during remediation" do
       Dir.mktmpdir do |directory|
         input_dir = File.join(directory, "inputs")
