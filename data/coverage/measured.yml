@@ -2477,25 +2477,25 @@ profiles:
         seen: 209
         warnings: 0
       svg:animate:
-        checked: 0
+        checked: 506
         errors: 1771
         infos: 0
         seen: 506
         warnings: 0
       svg:animateColor:
-        checked: 0
+        checked: 506
         errors: 1771
         infos: 0
         seen: 506
         warnings: 0
       svg:animateMotion:
-        checked: 0
+        checked: 506
         errors: 1771
         infos: 0
         seen: 506
         warnings: 0
       svg:animateTransform:
-        checked: 0
+        checked: 506
         errors: 1771
         infos: 0
         seen: 506
@@ -2633,7 +2633,7 @@ profiles:
         seen: 21
         warnings: 0
       svg:mpath:
-        checked: 0
+        checked: 115
         errors: 115
         infos: 0
         seen: 115
@@ -2675,13 +2675,13 @@ profiles:
         seen: 119
         warnings: 0
       svg:script:
-        checked: 0
+        checked: 85
         errors: 85
         infos: 0
         seen: 85
         warnings: 0
       svg:set:
-        checked: 0
+        checked: 506
         errors: 1426
         infos: 0
         seen: 506
@@ -4145,25 +4145,25 @@ profiles:
         seen: 209
         warnings: 0
       svg:animate:
-        checked: 0
+        checked: 506
         errors: 1886
         infos: 0
         seen: 506
         warnings: 0
       svg:animateColor:
-        checked: 0
+        checked: 506
         errors: 1886
         infos: 0
         seen: 506
         warnings: 0
       svg:animateMotion:
-        checked: 0
+        checked: 506
         errors: 1886
         infos: 0
         seen: 506
         warnings: 0
       svg:animateTransform:
-        checked: 0
+        checked: 506
         errors: 1886
         infos: 0
         seen: 506
@@ -4199,7 +4199,7 @@ profiles:
         seen: 3584
         warnings: 0
       svg:discard:
-        checked: 0
+        checked: 981
         errors: 1427
         infos: 0
         seen: 981
@@ -4301,7 +4301,7 @@ profiles:
         seen: 21
         warnings: 0
       svg:mpath:
-        checked: 0
+        checked: 115
         errors: 137
         infos: 0
         seen: 115
@@ -4343,13 +4343,13 @@ profiles:
         seen: 119
         warnings: 0
       svg:script:
-        checked: 0
+        checked: 85
         errors: 106
         infos: 0
         seen: 85
         warnings: 0
       svg:set:
-        checked: 0
+        checked: 506
         errors: 1541
         infos: 0
         seen: 506

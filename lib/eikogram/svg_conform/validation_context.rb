@@ -121,7 +121,7 @@ module Eikogram
 
         @coverage_tally ||= LensCore::Coverage::Tally.new(unit: "element")
         @coverage_tally.seen(name)
-        @coverage_tally.checked(name) if @covers_all_elements || @covered_elements.include?(name)
+        @coverage_tally.checked(name) if covered_element?(name)
       end
 
       # Delegate error tracking methods to ErrorTracker
@@ -279,8 +279,16 @@ module Eikogram
 
       private
 
+      def covered_element?(name)
+        return true if @covers_all_elements || @covered_elements.include?(name)
+        return false if @covered_local_names.empty?
+
+        @covered_local_names.include?(name.rpartition(":").last)
+      end
+
       def prepare_element_coverage
         @covered_elements = Set.new
+        @covered_local_names = Set.new
 
         # The matrix is keyed by ID, which can be missing or shared.
         Array(profile&.requirements).each do |requirement|
@@ -295,7 +303,12 @@ module Eikogram
             break
           end
 
-          @covered_elements.merge(elements)
+          case requirement
+          when Requirements::ProcessingFeaturesRequirement, Requirements::ExternalReferencesRequirement
+            @covered_local_names.merge(elements)
+          else
+            @covered_elements.merge(elements)
+          end
         end
       end
 
