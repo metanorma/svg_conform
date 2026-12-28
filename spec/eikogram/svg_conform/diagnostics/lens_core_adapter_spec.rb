@@ -68,8 +68,20 @@ RSpec.describe Eikogram::SvgConform::Diagnostics::LensCoreAdapter do
       end
     end
 
+    it "keeps prefixed names unchecked when a rule requires an exact match" do
+      forbidden = Eikogram::SvgConform::Requirements::ForbiddenContentRequirement.new(
+        id: "forbidden", forbidden_elements: ["script"],
+      )
+      exact_profile = Eikogram::SvgConform::Profile.new(name: "exact", requirements: [forbidden])
+      svg = '<svg xmlns:svg="http://www.w3.org/2000/svg"><svg:script/><script/></svg>'
+      counts = Eikogram::SvgConform::Validator.new.validate(svg, profile: exact_profile).coverage.counts
+
+      expect(counts.fetch("svg:script")).to include("seen" => 1, "checked" => 0, "errors" => 0)
+      expect(counts.fetch("script")).to include("seen" => 1, "checked" => 1, "errors" => 1)
+    end
+
     %i[sax dom].each do |mode|
-      it "counts covered SVG elements under their prefixed names in #{mode} mode" do
+      it "counts prefixed elements in string validation with mode set to #{mode}" do
         svg = <<~SVG
           <svg:svg xmlns:svg="http://www.w3.org/2000/svg">
             <svg:animate dur="1s"/><svg:script/><svg:circle/>

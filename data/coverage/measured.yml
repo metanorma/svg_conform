@@ -1031,7 +1031,7 @@ profiles:
         seen: 42
         warnings: 0
       svg:svg:
-        checked: 23
+        checked: 0
         errors: 0
         infos: 0
         seen: 23
@@ -1073,7 +1073,7 @@ profiles:
         seen: 181
         warnings: 0
       svg:use:
-        checked: 119
+        checked: 0
         errors: 0
         infos: 0
         seen: 119

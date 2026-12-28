@@ -26,6 +26,24 @@ RSpec.describe Eikogram::SvgConform::ValidationContext do
       expect(counts.fetch("circle")).to include("seen" => 2, "checked" => 0)
     end
 
+    it "keeps exact and local name declarations separate within a profile" do
+      profile.add_requirement(
+        Eikogram::SvgConform::Requirements::ExternalReferencesRequirement.new(id: "external"),
+      )
+      profile.add_requirement(
+        Eikogram::SvgConform::Requirements::ForbiddenContentRequirement.new(
+          id: "forbidden", forbidden_elements: ["script", "svg:use"],
+        ),
+      )
+
+      %w[s:style s:script svg:use s:use].each { |name| context.record_element(name) }
+
+      expect(counts.fetch("s:style")).to include("checked" => 1)
+      expect(counts.fetch("s:script")).to include("checked" => 0)
+      expect(counts.fetch("svg:use")).to include("checked" => 1)
+      expect(counts.fetch("s:use")).to include("checked" => 0)
+    end
+
     it "checks both listed and unlisted names against an element allowlist" do
       profile.add_requirement(
         Eikogram::SvgConform::Requirements::AllowedElementsRequirement.new(
