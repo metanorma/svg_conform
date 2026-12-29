@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "spec_helper"
+require "tempfile"
 
 RSpec.describe Eikogram::SvgConform::Validator do
   let(:validator) { described_class.new(mode: :sax) }
@@ -13,8 +14,28 @@ RSpec.describe Eikogram::SvgConform::Validator do
     SVG
   end
 
+  describe "#validate_file" do
+    it "reports a parse error for a whitespace-only file" do
+      Tempfile.create(["ws", ".svg"]) do |file|
+        file.write("   \n")
+        file.close
+        result = validator.validate_file(file.path, profile: :svg_1_2_rfc)
+
+        expect(result).not_to be_valid
+        expect(result.errors.map(&:requirement_id)).to eq(["parse_error"])
+      end
+    end
+  end
+
   describe "#validate with different input types" do
     context "with String input (backward compatibility)" do
+      it "reports a parse error for an XML declaration without a root element" do
+        result = validator.validate('<?xml version="1.0"?>')
+
+        expect(result).not_to be_valid
+        expect(result.errors.map(&:requirement_id)).to eq(["parse_error"])
+      end
+
       it "validates XML string successfully" do
         result = validator.validate(simple_svg, profile: :"metanorma-sample")
 
