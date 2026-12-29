@@ -5,6 +5,17 @@
 :sectanchors:
 :source-highlighter: rouge
 
+[CAUTION]
+====
+The `eikogram-svg-conform` gem is retired. The SVG conformance lens now ships
+inside the link:https://github.com/eikogram/eikogram-svg-ruby[`eikogram-svg`]
+gem as `Eikogram::Svg::Conform`, and the entry points are
+`Eikogram::Svg.validate(bytes, profile:)` and
+`Eikogram::Svg.validate_file(path, profile:)`. This repository is kept for
+history and receives no further releases.
+See https://github.com/eikogram/eikogram-svg-ruby/issues/179 for the fold.
+====
+
 == Purpose
 
 Eikogram::SvgConform is an SVG conformance processor that validates SVG documents against
