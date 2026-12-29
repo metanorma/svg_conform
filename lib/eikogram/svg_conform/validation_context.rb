@@ -116,12 +116,27 @@ module Eikogram
       # Reference manifest tracking IDs and references
       attr_reader :reference_manifest, :coverage_tally
 
-      def record_element(name)
+      def record_document_elements
+        return unless @covered_elements
+
+        document.traverse do |node|
+          next unless node.element?
+
+          attributes = node.attributes.to_h { |attr| [attr.qualified_name, attr.value] }
+          record_element(node.name, attributes)
+        end
+      end
+
+      def record_element(name, attributes = {})
         return unless @covered_elements
 
         @coverage_tally ||= LensCore::Coverage::Tally.new(unit: "element")
         @coverage_tally.seen(name)
-        @coverage_tally.checked(name) if covered_element?(name)
+        return unless covered_element?(name) ||
+          attributes.each_key.any? { |attribute| covered_attribute?(name, attribute) } ||
+          @id_reference_rules.any? { |rule| rule.covers_attributes?(attributes) }
+
+        @coverage_tally.checked(name)
       end
 
       # Delegate error tracking methods to ErrorTracker
@@ -158,7 +173,7 @@ module Eikogram
 
         @fixes = []
         @state_registry = {} # Maps requirement class => state instance
-        prepare_element_coverage if document.nil? && defined?(LensCore::Coverage::Tally)
+        prepare_element_coverage if defined?(LensCore::Coverage::Tally)
       end
 
       # Get or create state for a requirement
@@ -289,6 +304,11 @@ module Eikogram
       def prepare_element_coverage
         @covered_elements = Set.new
         @covered_local_names = Set.new
+        @covered_attributes = Set.new
+        @covered_local_attributes = Set.new
+        @attribute_patterns = []
+        @namespace_rules = []
+        @id_reference_rules = []
 
         # The matrix is keyed by ID, which can be missing or shared.
         Array(profile&.requirements).each do |requirement|
@@ -309,6 +329,39 @@ module Eikogram
           else
             @covered_elements.merge(elements)
           end
+          prepare_attribute_coverage(requirement, coverage)
+        end
+      end
+
+      def prepare_attribute_coverage(requirement, coverage)
+        if requirement.is_a?(Requirements::InvalidIdReferencesRequirement)
+          @id_reference_rules << requirement
+          return
+        end
+
+        attributes = Array(coverage[:attributes])
+        @covered_attributes.merge(attributes)
+        # Pattern syntax depends on the rule. CSS properties are covered by style.
+        case requirement
+        when Requirements::ExternalReferencesRequirement
+          # External references match the local name regardless of the XML prefix.
+          @covered_local_attributes.merge(attributes)
+        when Requirements::ProcessingFeaturesRequirement
+          @attribute_patterns.concat(coverage[:attribute_patterns].map { |pattern| Regexp.new(pattern) })
+        when Requirements::NamespaceAttributesRequirement
+          @namespace_rules << requirement if coverage[:attribute_patterns].any?
+        end
+      end
+
+      def covered_attribute?(element, name)
+        return true if @covered_attributes.include?(name)
+        return true if @attribute_patterns.any? { |pattern| pattern.match?(name) }
+        return false unless name.include?(":") && !name.start_with?("xmlns:")
+        return true if @covered_local_attributes.include?(name.split(":").last)
+
+        @namespace_rules.any? do |rule|
+          exempt = rule.exempt_elements
+          !exempt.include?(element) && !exempt.include?(element.split(":").last)
         end
       end
 
@@ -321,9 +374,12 @@ module Eikogram
       end
 
       def record_element_finding(issue, severity)
-        if @coverage_tally && issue.node.is_a?(ElementProxy)
-          @coverage_tally.record(issue.element_name, severity)
-        end
+        return issue unless @coverage_tally
+
+        node = issue.node
+        return issue unless node.is_a?(ElementProxy) || (node.respond_to?(:element?) && node.element?)
+
+        @coverage_tally.record(issue.element_name, severity)
         issue
       end
     end

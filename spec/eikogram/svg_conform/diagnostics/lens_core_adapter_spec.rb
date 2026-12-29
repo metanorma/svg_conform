@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "spec_helper"
+require "tempfile"
 
 RSpec.describe Eikogram::SvgConform::Diagnostics::LensCoreAdapter do
   let(:requirement) do
@@ -112,6 +113,71 @@ RSpec.describe Eikogram::SvgConform::Diagnostics::LensCoreAdapter do
       expect(counts.fetch("x:foo")).to include("seen" => 1, "checked" => 1, "errors" => 1)
       %w[svg circle rect script text].each do |name|
         expect(counts.fetch(name)).to include("seen" => 1, "checked" => 1, "errors" => 0)
+      end
+    end
+
+    def file_counts(svg, mode:, profile:)
+      Tempfile.create(["attributes", ".svg"]) do |file|
+        file.write(svg)
+        file.flush
+        validator = Eikogram::SvgConform::Validator.new(mode: mode)
+        validation = validator.validate_file(file.path, profile: profile)
+        described_class.call(validation).coverage.counts
+      end
+    end
+
+    %i[sax dom].each do |mode|
+      it "counts only applicable ID references for lucid_fix in #{mode} mode" do
+        svg = <<~SVG
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">
+            <g id="target"/>
+            <a href="#target"/>
+            <use href="#target"/>
+            <rect fill="red"/><rect fill="url(#target)"/>
+            <rect style="fill: url(#missing)"/>
+          </svg>
+        SVG
+        counts = file_counts(svg, mode: mode, profile: :lucid_fix)
+
+        expect(counts.fetch("a")).to include("seen" => 1, "checked" => 0)
+        expect(counts.fetch("use")).to include("seen" => 1, "checked" => 1)
+        expect(counts.fetch("rect")).to include("seen" => 3, "checked" => 2, "errors" => 1)
+      end
+
+      it "counts external references using an alternate XLink prefix in #{mode} mode" do
+        svg = <<~SVG
+          <svg xmlns="http://www.w3.org/2000/svg" xmlns:ref="http://www.w3.org/1999/xlink">
+            <image ref:href="http://example.com/a.png"/>
+            <image ref:href="#local"/>
+            <image ref:title="title"/>
+          </svg>
+        SVG
+        counts = file_counts(svg, mode: mode, profile: :svg_2_secure_static)
+
+        expect(counts.fetch("image")).to include("seen" => 3, "checked" => 2, "errors" => 1)
+      end
+
+      it "counts a group checked only by its namespaced attribute in #{mode} mode" do
+        svg = '<svg xmlns:lucid="lucid" viewBox="0 0 1 1"><g lucid:page-tab-id="0"/><g/></svg>'
+        counts = file_counts(svg, mode: mode, profile: :lucid_fix)
+
+        expect(counts.fetch("g")).to include("seen" => 2, "checked" => 1, "errors" => 1)
+      end
+
+      it "counts each occurrence covered by attributes once in #{mode} mode" do
+        svg = <<~SVG
+          <svg xmlns="http://www.w3.org/2000/svg">
+            <image href="http://example.com/a.png"/>
+            <rect fill="url(http://example.com/paint)" onclick="x()"/>
+            <rect fill="red"/><rect width="1"/>
+            <circle onpointerdown="x()"/>
+          </svg>
+        SVG
+        counts = file_counts(svg, mode: mode, profile: :svg_2_secure_static)
+
+        expect(counts.fetch("image")).to include("seen" => 1, "checked" => 1, "errors" => 1)
+        expect(counts.fetch("rect")).to include("seen" => 3, "checked" => 2, "errors" => 2)
+        expect(counts.fetch("circle")).to include("seen" => 1, "checked" => 1, "errors" => 1)
       end
     end
 

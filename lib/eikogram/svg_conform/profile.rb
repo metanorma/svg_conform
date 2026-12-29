@@ -138,6 +138,8 @@ module Eikogram
             source_serialized: document.source_serialized?
           )
 
+          context.record_document_elements
+
           # Validate using requirements system
           requirements&.each do |requirement|
             requirement.validate_source(document.source, context)

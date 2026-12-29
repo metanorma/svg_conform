@@ -24,6 +24,7 @@ module Eikogram
 
         OTHER_REFERENCE_ATTRIBUTES = %w[clip-path mask filter marker-start
                                         marker-mid marker-end fill stroke].freeze
+        ID_REFERENCE = /^url\(#(.+)\)$/
 
         def coverage
           elements = []
@@ -37,6 +38,16 @@ module Eikogram
           end
           super.merge(elements: elements, attributes: attributes,
                       scope: "references")
+        end
+
+        # The use element is already covered by name. Elsewhere only ID
+        # definitions and local URL references participate in this check.
+        def covers_attributes?(attributes)
+          return true if attributes.key?("id")
+          return false unless check_other_references
+          return true if OTHER_REFERENCE_ATTRIBUTES.any? { |name| ID_REFERENCE.match?(attributes[name]) }
+
+          parse_style(attributes["style"]).each_value.any? { |value| ID_REFERENCE.match?(value) }
         end
 
         def initialize(*args)
@@ -83,12 +94,9 @@ module Eikogram
 
           # Collect other ID references if enabled
           if check_other_references
-            id_reference_attributes = %w[clip-path mask filter marker-start
-                                         marker-mid marker-end fill stroke]
-
-            id_reference_attributes.each do |attr_name|
+            OTHER_REFERENCE_ATTRIBUTES.each do |attr_name|
               attr_value = element.raw_attributes[attr_name]
-              m = attr_value&.match(/^url\(#(.+)\)$/)
+              m = attr_value&.match(ID_REFERENCE)
               next unless m
 
               ref_id = m[1]
@@ -100,7 +108,7 @@ module Eikogram
             if style_value
               styles = parse_style(style_value)
               styles.each do |property, value|
-                m = value&.match(/^url\(#(.+)\)$/)
+                m = value&.match(ID_REFERENCE)
                 next unless m
 
                 ref_id = m[1]
@@ -211,19 +219,14 @@ module Eikogram
           state = context.state_for(self)
 
           # Check other attributes that reference IDs
-          id_reference_attributes = %w[
-            clip-path mask filter marker-start marker-mid marker-end
-            fill stroke
-          ]
-
           existing_ids = state.existing_ids
 
-          id_reference_attributes.each do |attr_name|
+          OTHER_REFERENCE_ATTRIBUTES.each do |attr_name|
             attr_value = get_attribute(node, attr_name)
             next unless attr_value
 
             # Extract ID from url(#id) format
-            next unless attr_value =~ /^url\(#(.+)\)$/
+            next unless attr_value =~ ID_REFERENCE
 
             id_ref = Regexp.last_match(1)
             next if existing_ids.include?(id_ref)
@@ -261,7 +264,7 @@ module Eikogram
           styles = parse_style(style_value)
 
           styles.each do |property, value|
-            next unless value =~ /^url\(#(.+)\)$/
+            next unless value =~ ID_REFERENCE
 
             id_ref = Regexp.last_match(1)
             next if existing_ids.include?(id_ref)

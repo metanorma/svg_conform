@@ -80,8 +80,8 @@ module Eikogram
 
       # SAX Event: Element start tag
       def start_element(name, attributes = [])
-        @context.record_element(name)
         attrs = attributes.to_h
+        @context.record_element(name, attrs)
 
         # Calculate position among siblings at current level
         current_counters = @position_counters.last || {}
