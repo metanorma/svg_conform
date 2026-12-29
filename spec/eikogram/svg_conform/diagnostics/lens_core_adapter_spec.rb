@@ -127,6 +127,23 @@ RSpec.describe Eikogram::SvgConform::Diagnostics::LensCoreAdapter do
     end
 
     %i[sax dom].each do |mode|
+      it "counts only applicable ID references for lucid_fix in #{mode} mode" do
+        svg = <<~SVG
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">
+            <g id="target"/>
+            <a href="#target"/>
+            <use href="#target"/>
+            <rect fill="red"/><rect fill="url(#target)"/>
+            <rect style="fill: url(#missing)"/>
+          </svg>
+        SVG
+        counts = file_counts(svg, mode: mode, profile: :lucid_fix)
+
+        expect(counts.fetch("a")).to include("seen" => 1, "checked" => 0)
+        expect(counts.fetch("use")).to include("seen" => 1, "checked" => 1)
+        expect(counts.fetch("rect")).to include("seen" => 3, "checked" => 2, "errors" => 1)
+      end
+
       it "counts external references using an alternate XLink prefix in #{mode} mode" do
         svg = <<~SVG
           <svg xmlns="http://www.w3.org/2000/svg" xmlns:ref="http://www.w3.org/1999/xlink">

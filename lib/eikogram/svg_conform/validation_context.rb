@@ -120,17 +120,21 @@ module Eikogram
         return unless @covered_elements
 
         document.traverse do |node|
-          record_element(node.name, node.attributes.map(&:qualified_name)) if node.element?
+          next unless node.element?
+
+          attributes = node.attributes.to_h { |attr| [attr.qualified_name, attr.value] }
+          record_element(node.name, attributes)
         end
       end
 
-      def record_element(name, attribute_names = [])
+      def record_element(name, attributes = {})
         return unless @covered_elements
 
         @coverage_tally ||= LensCore::Coverage::Tally.new(unit: "element")
         @coverage_tally.seen(name)
         return unless covered_element?(name) ||
-          attribute_names.any? { |attribute| covered_attribute?(name, attribute) }
+          attributes.each_key.any? { |attribute| covered_attribute?(name, attribute) } ||
+          @id_reference_rules.any? { |rule| rule.covers_attributes?(attributes) }
 
         @coverage_tally.checked(name)
       end
@@ -304,6 +308,7 @@ module Eikogram
         @covered_local_attributes = Set.new
         @attribute_patterns = []
         @namespace_rules = []
+        @id_reference_rules = []
 
         # The matrix is keyed by ID, which can be missing or shared.
         Array(profile&.requirements).each do |requirement|
@@ -329,6 +334,11 @@ module Eikogram
       end
 
       def prepare_attribute_coverage(requirement, coverage)
+        if requirement.is_a?(Requirements::InvalidIdReferencesRequirement)
+          @id_reference_rules << requirement
+          return
+        end
+
         attributes = Array(coverage[:attributes])
         @covered_attributes.merge(attributes)
         # Pattern syntax depends on the rule. CSS properties are covered by style.

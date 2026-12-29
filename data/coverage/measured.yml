@@ -593,7 +593,7 @@ profiles:
         seen: 1
         warnings: 0
       circle:
-        checked: 93
+        checked: 0
         errors: 0
         infos: 0
         seen: 99
@@ -635,13 +635,13 @@ profiles:
         seen: 20
         warnings: 0
       desc:
-        checked: 3
+        checked: 0
         errors: 0
         infos: 0
         seen: 27
         warnings: 0
       ellipse:
-        checked: 10
+        checked: 0
         errors: 0
         infos: 0
         seen: 10
@@ -683,7 +683,7 @@ profiles:
         seen: 3
         warnings: 0
       g:
-        checked: 138
+        checked: 128
         errors: 1
         infos: 0
         seen: 204
@@ -695,7 +695,7 @@ profiles:
         seen: 48
         warnings: 0
       image:
-        checked: 19
+        checked: 0
         errors: 0
         infos: 0
         seen: 19
@@ -707,7 +707,7 @@ profiles:
         seen: 1
         warnings: 0
       line:
-        checked: 17
+        checked: 0
         errors: 0
         infos: 0
         seen: 17
@@ -719,7 +719,7 @@ profiles:
         seen: 1
         warnings: 0
       link:
-        checked: 1
+        checked: 0
         errors: 0
         infos: 0
         seen: 1
@@ -755,19 +755,19 @@ profiles:
         seen: 1
         warnings: 0
       path:
-        checked: 232
+        checked: 118
         errors: 0
         infos: 0
         seen: 244
         warnings: 0
       polygon:
-        checked: 19
+        checked: 0
         errors: 0
         infos: 0
         seen: 19
         warnings: 0
       polyline:
-        checked: 1
+        checked: 0
         errors: 0
         infos: 0
         seen: 1
@@ -779,7 +779,7 @@ profiles:
         seen: 1
         warnings: 0
       rect:
-        checked: 125
+        checked: 7
         errors: 0
         infos: 0
         seen: 151
@@ -1085,7 +1085,7 @@ profiles:
         seen: 85
         warnings: 0
       text:
-        checked: 49
+        checked: 4
         errors: 0
         infos: 0
         seen: 122
@@ -1097,7 +1097,7 @@ profiles:
         seen: 43
         warnings: 0
       tspan:
-        checked: 41
+        checked: 0
         errors: 0
         infos: 0
         seen: 106
