@@ -258,12 +258,10 @@ module Eikogram
             return
           end
 
-          # Skip foreign namespace elements if configured (let NamespaceRequirement handle them)
-          if skip_foreign_namespaces && foreign_namespace_sax?(element)
-            return
-          end
+          # NamespaceRequirement handles foreign elements.
+          return if foreign_namespace_sax?(element)
 
-          element_name = element.name
+          element_name = sax_element_name(element)
 
           # Check if element is explicitly disallowed
           if disallowed_element?(element_name)
@@ -279,7 +277,7 @@ module Eikogram
 
           # Check parent-child relationships
           if check_parent_child && element.parent
-            parent_name = element.parent.name
+            parent_name = sax_element_name(element.parent)
             if invalid_parent_child?(parent_name, element_name)
               context.add_error(
                 requirement_id: id,
@@ -471,17 +469,20 @@ module Eikogram
           errors
         end
 
+        def sax_element_name(element)
+          skip_foreign_namespaces ? element.svg_name : element.name
+        end
+
         def foreign_namespace_sax?(element)
           return false unless skip_foreign_namespaces
 
-          # Check if element name has a namespace prefix (e.g., rdf:RDF, cc:Work)
           if element.name.include?(":")
-            # Element has prefix, it's in a foreign namespace
-            return true
-          end
+            return true unless Constants::SVG_NAMESPACES.include?(element.prefix_namespace)
 
-          # Also check xmlns attribute
-          element_namespace = element.namespace
+            element_namespace = element.prefix_namespace
+          else
+            element_namespace = element.namespace
+          end
 
           # No namespace or empty namespace means SVG namespace (default)
           return false if element_namespace.nil? || element_namespace.empty?
@@ -511,7 +512,7 @@ module Eikogram
 
         def collect_element_attribute_errors_sax(element)
           errors = []
-          element_name = element.name
+          element_name = sax_element_name(element)
 
           return errors unless element_configs&.any?
 

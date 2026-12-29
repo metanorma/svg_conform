@@ -127,12 +127,12 @@ module Eikogram
         end
       end
 
-      def record_element(name, attributes = {})
+      def record_element(name, attributes = {}, element = nil)
         return unless @covered_elements
 
         @coverage_tally ||= LensCore::Coverage::Tally.new(unit: "element")
         @coverage_tally.seen(name)
-        return unless covered_element?(name) ||
+        return unless covered_element?(name, element) ||
           attributes.each_key.any? { |attribute| covered_attribute?(name, attribute) } ||
           @id_reference_rules.any? { |rule| rule.covers_attributes?(attributes) }
 
@@ -294,8 +294,9 @@ module Eikogram
 
       private
 
-      def covered_element?(name)
+      def covered_element?(name, element)
         return true if @covers_all_elements || @covered_elements.include?(name)
+        return true if element && @covered_svg_names&.include?(element.svg_name)
         return false if @covered_local_names.empty?
 
         @covered_local_names.include?(name.rpartition(":").last)
@@ -324,6 +325,12 @@ module Eikogram
           end
 
           case requirement
+          when Requirements::ForbiddenContentRequirement
+            @covered_elements.merge(elements)
+            if requirement.match_svg_local_names
+              @covered_svg_names ||= Set.new
+              @covered_svg_names.merge(elements)
+            end
           when Requirements::ProcessingFeaturesRequirement, Requirements::ExternalReferencesRequirement
             @covered_local_names.merge(elements)
           else

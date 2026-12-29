@@ -65,6 +65,23 @@ module Eikogram
         @raw_attributes.key?(name) || @raw_attributes.key?(name.to_s)
       end
 
+      def prefix_namespace
+        return unless @name.include?(":")
+        return @prefix_namespace if defined?(@prefix_namespace)
+
+        declaration = "xmlns:#{@name.partition(':').first}"
+        current = self
+        current = current.parent while current && !current.has_attribute?(declaration)
+        @prefix_namespace = current&.[](declaration)
+      end
+
+      # Preserve the qualified name for diagnostics and coverage.
+      def svg_name
+        return @name unless Constants::SVG_NAMESPACES.include?(prefix_namespace)
+
+        @svg_name ||= @name.rpartition(":").last
+      end
+
       # Get namespace from attributes or parent
       def namespace
         @raw_attributes["xmlns"] || @parent&.namespace

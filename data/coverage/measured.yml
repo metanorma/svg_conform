@@ -1360,85 +1360,85 @@ profiles:
         warnings: 0
       svg:a:
         checked: 209
-        errors: 0
+        errors: 300
         infos: 51
         seen: 209
         warnings: 0
       svg:animate:
         checked: 506
-        errors: 0
+        errors: 213
         infos: 115
         seen: 506
         warnings: 0
       svg:animateColor:
         checked: 506
-        errors: 0
+        errors: 213
         infos: 115
         seen: 506
         warnings: 0
       svg:animateMotion:
         checked: 506
-        errors: 0
+        errors: 213
         infos: 115
         seen: 506
         warnings: 0
       svg:animateTransform:
         checked: 506
-        errors: 0
+        errors: 213
         infos: 115
         seen: 506
         warnings: 0
       svg:animation:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 21
         seen: 85
         warnings: 0
       svg:audio:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 21
         seen: 85
         warnings: 0
       svg:circle:
         checked: 119
-        errors: 0
+        errors: 168
         infos: 0
         seen: 119
         warnings: 0
       svg:defs:
         checked: 119
-        errors: 0
+        errors: 24
         infos: 0
         seen: 119
         warnings: 0
       svg:desc:
         checked: 3584
-        errors: 0
+        errors: 136
         infos: 0
         seen: 3584
         warnings: 0
       svg:discard:
         checked: 981
-        errors: 0
+        errors: 412
         infos: 223
         seen: 981
         warnings: 0
       svg:ellipse:
         checked: 119
-        errors: 0
+        errors: 168
         infos: 0
         seen: 119
         warnings: 0
       svg:font:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 0
         seen: 85
         warnings: 0
       svg:font-face:
         checked: 106
-        errors: 0
+        errors: 34
         infos: 0
         seen: 106
         warnings: 0
@@ -1456,13 +1456,13 @@ profiles:
         warnings: 0
       svg:foreignObject:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 21
         seen: 85
         warnings: 0
       svg:g:
         checked: 119
-        errors: 0
+        errors: 180
         infos: 0
         seen: 119
         warnings: 0
@@ -1474,7 +1474,7 @@ profiles:
         warnings: 0
       svg:handler:
         checked: 1367
-        errors: 278
+        errors: 481
         infos: 278
         seen: 1367
         warnings: 0
@@ -1486,31 +1486,31 @@ profiles:
         warnings: 0
       svg:image:
         checked: 85
-        errors: 0
+        errors: 162
         infos: 21
         seen: 85
         warnings: 0
       svg:line:
         checked: 119
-        errors: 0
+        errors: 168
         infos: 0
         seen: 119
         warnings: 0
       svg:linearGradient:
         checked: 85
-        errors: 0
+        errors: 30
         infos: 0
         seen: 85
         warnings: 0
       svg:listener:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 0
         seen: 85
         warnings: 0
       svg:metadata:
         checked: 3390
-        errors: 0
+        errors: 213
         infos: 0
         seen: 3390
         warnings: 0
@@ -1528,73 +1528,73 @@ profiles:
         warnings: 0
       svg:path:
         checked: 119
-        errors: 0
+        errors: 168
         infos: 0
         seen: 119
         warnings: 0
       svg:polygon:
         checked: 119
-        errors: 0
+        errors: 168
         infos: 0
         seen: 119
         warnings: 0
       svg:polyline:
         checked: 119
-        errors: 0
+        errors: 168
         infos: 0
         seen: 119
         warnings: 0
       svg:prefetch:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 21
         seen: 85
         warnings: 0
       svg:radialGradient:
         checked: 85
-        errors: 0
+        errors: 30
         infos: 0
         seen: 85
         warnings: 0
       svg:rect:
         checked: 119
-        errors: 0
+        errors: 168
         infos: 0
         seen: 119
         warnings: 0
       svg:script:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 21
         seen: 85
         warnings: 0
       svg:set:
         checked: 506
-        errors: 0
+        errors: 213
         infos: 115
         seen: 506
         warnings: 0
       svg:solidColor:
         checked: 119
-        errors: 0
+        errors: 24
         infos: 0
         seen: 119
         warnings: 0
       svg:stop:
         checked: 42
-        errors: 0
+        errors: 4
         infos: 0
         seen: 42
         warnings: 0
       svg:svg:
         checked: 23
-        errors: 0
+        errors: 20
         infos: 0
         seen: 23
         warnings: 0
       svg:switch:
         checked: 3571
-        errors: 0
+        errors: 299
         infos: 0
         seen: 3571
         warnings: 0
@@ -1606,37 +1606,37 @@ profiles:
         warnings: 0
       svg:text:
         checked: 119
-        errors: 0
+        errors: 180
         infos: 0
         seen: 119
         warnings: 0
       svg:textArea:
         checked: 119
-        errors: 0
+        errors: 180
         infos: 0
         seen: 119
         warnings: 0
       svg:title:
         checked: 3584
-        errors: 0
+        errors: 136
         infos: 0
         seen: 3584
         warnings: 0
       svg:tspan:
         checked: 181
-        errors: 0
+        errors: 238
         infos: 0
         seen: 181
         warnings: 0
       svg:use:
         checked: 119
-        errors: 0
+        errors: 180
         infos: 33
         seen: 119
         warnings: 0
       svg:video:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 21
         seen: 85
         warnings: 0
@@ -3028,85 +3028,85 @@ profiles:
         warnings: 0
       svg:a:
         checked: 209
-        errors: 75
+        errors: 355
         infos: 51
         seen: 209
         warnings: 0
       svg:animate:
         checked: 506
-        errors: 115
+        errors: 194
         infos: 115
         seen: 506
         warnings: 0
       svg:animateColor:
         checked: 506
-        errors: 115
+        errors: 700
         infos: 115
         seen: 506
         warnings: 0
       svg:animateMotion:
         checked: 506
-        errors: 115
+        errors: 700
         infos: 115
         seen: 506
         warnings: 0
       svg:animateTransform:
         checked: 506
-        errors: 115
+        errors: 700
         infos: 115
         seen: 506
         warnings: 0
       svg:animation:
         checked: 85
-        errors: 21
+        errors: 119
         infos: 21
         seen: 85
         warnings: 0
       svg:audio:
         checked: 85
-        errors: 21
+        errors: 119
         infos: 21
         seen: 85
         warnings: 0
       svg:circle:
         checked: 119
-        errors: 50
+        errors: 203
         infos: 0
         seen: 119
         warnings: 0
       svg:defs:
         checked: 119
-        errors: 60
+        errors: 49
         infos: 0
         seen: 119
         warnings: 0
       svg:desc:
         checked: 3584
-        errors: 0
+        errors: 122
         infos: 0
         seen: 3584
         warnings: 0
       svg:discard:
         checked: 981
-        errors: 0
+        errors: 376
         infos: 223
         seen: 981
         warnings: 0
       svg:ellipse:
         checked: 119
-        errors: 50
+        errors: 203
         infos: 0
         seen: 119
         warnings: 0
       svg:font:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 0
         seen: 85
         warnings: 0
       svg:font-face:
         checked: 106
-        errors: 26
+        errors: 46
         infos: 0
         seen: 106
         warnings: 0
@@ -3124,13 +3124,13 @@ profiles:
         warnings: 0
       svg:foreignObject:
         checked: 85
-        errors: 55
+        errors: 38
         infos: 21
         seen: 85
         warnings: 0
       svg:g:
         checked: 119
-        errors: 45
+        errors: 210
         infos: 0
         seen: 119
         warnings: 0
@@ -3142,7 +3142,7 @@ profiles:
         warnings: 0
       svg:handler:
         checked: 1367
-        errors: 278
+        errors: 472
         infos: 278
         seen: 1367
         warnings: 0
@@ -3154,31 +3154,31 @@ profiles:
         warnings: 0
       svg:image:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 21
         seen: 85
         warnings: 0
       svg:line:
         checked: 119
-        errors: 60
+        errors: 193
         infos: 0
         seen: 119
         warnings: 0
       svg:linearGradient:
         checked: 85
-        errors: 55
+        errors: 39
         infos: 0
         seen: 85
         warnings: 0
       svg:listener:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 0
         seen: 85
         warnings: 0
       svg:metadata:
         checked: 3390
-        errors: 0
+        errors: 194
         infos: 0
         seen: 3390
         warnings: 0
@@ -3196,73 +3196,73 @@ profiles:
         warnings: 0
       svg:path:
         checked: 119
-        errors: 50
+        errors: 203
         infos: 0
         seen: 119
         warnings: 0
       svg:polygon:
         checked: 119
-        errors: 50
+        errors: 203
         infos: 0
         seen: 119
         warnings: 0
       svg:polyline:
         checked: 119
-        errors: 60
+        errors: 193
         infos: 0
         seen: 119
         warnings: 0
       svg:prefetch:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 21
         seen: 85
         warnings: 0
       svg:radialGradient:
         checked: 85
-        errors: 50
+        errors: 41
         infos: 0
         seen: 85
         warnings: 0
       svg:rect:
         checked: 119
-        errors: 60
+        errors: 193
         infos: 0
         seen: 119
         warnings: 0
       svg:script:
         checked: 85
-        errors: 0
+        errors: 119
         infos: 21
         seen: 85
         warnings: 0
       svg:set:
         checked: 506
-        errors: 115
+        errors: 700
         infos: 115
         seen: 506
         warnings: 0
       svg:solidColor:
         checked: 119
-        errors: 60
+        errors: 49
         infos: 0
         seen: 119
         warnings: 0
       svg:stop:
         checked: 42
-        errors: 25
+        errors: 0
         infos: 0
         seen: 42
         warnings: 0
       svg:svg:
         checked: 23
-        errors: 15
+        errors: 21
         infos: 0
         seen: 23
         warnings: 0
       svg:switch:
         checked: 3571
-        errors: 1045
+        errors: 324
         infos: 0
         seen: 3571
         warnings: 0
@@ -3274,37 +3274,37 @@ profiles:
         warnings: 0
       svg:text:
         checked: 119
-        errors: 55
+        errors: 205
         infos: 0
         seen: 119
         warnings: 0
       svg:textArea:
         checked: 119
-        errors: 45
+        errors: 215
         infos: 0
         seen: 119
         warnings: 0
       svg:title:
         checked: 3584
-        errors: 0
+        errors: 122
         infos: 0
         seen: 3584
         warnings: 0
       svg:tspan:
         checked: 181
-        errors: 60
+        errors: 283
         infos: 0
         seen: 181
         warnings: 0
       svg:use:
         checked: 119
-        errors: 45
+        errors: 210
         infos: 33
         seen: 119
         warnings: 0
       svg:video:
         checked: 85
-        errors: 21
+        errors: 119
         infos: 21
         seen: 85
         warnings: 0
@@ -3584,85 +3584,85 @@ profiles:
         warnings: 0
       svg:a:
         checked: 209
-        errors: 75
+        errors: 355
         infos: 0
         seen: 209
         warnings: 0
       svg:animate:
         checked: 506
-        errors: 115
+        errors: 194
         infos: 0
         seen: 506
         warnings: 0
       svg:animateColor:
         checked: 506
-        errors: 115
+        errors: 700
         infos: 0
         seen: 506
         warnings: 0
       svg:animateMotion:
         checked: 506
-        errors: 115
+        errors: 700
         infos: 0
         seen: 506
         warnings: 0
       svg:animateTransform:
         checked: 506
-        errors: 115
+        errors: 700
         infos: 0
         seen: 506
         warnings: 0
       svg:animation:
         checked: 85
-        errors: 21
+        errors: 119
         infos: 0
         seen: 85
         warnings: 0
       svg:audio:
         checked: 85
-        errors: 21
+        errors: 119
         infos: 0
         seen: 85
         warnings: 0
       svg:circle:
         checked: 119
-        errors: 50
+        errors: 203
         infos: 0
         seen: 119
         warnings: 0
       svg:defs:
         checked: 119
-        errors: 60
+        errors: 49
         infos: 0
         seen: 119
         warnings: 0
       svg:desc:
         checked: 3584
-        errors: 0
+        errors: 122
         infos: 0
         seen: 3584
         warnings: 0
       svg:discard:
         checked: 981
-        errors: 0
+        errors: 376
         infos: 0
         seen: 981
         warnings: 0
       svg:ellipse:
         checked: 119
-        errors: 50
+        errors: 203
         infos: 0
         seen: 119
         warnings: 0
       svg:font:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 0
         seen: 85
         warnings: 0
       svg:font-face:
         checked: 106
-        errors: 26
+        errors: 46
         infos: 0
         seen: 106
         warnings: 0
@@ -3680,13 +3680,13 @@ profiles:
         warnings: 0
       svg:foreignObject:
         checked: 85
-        errors: 55
+        errors: 38
         infos: 0
         seen: 85
         warnings: 0
       svg:g:
         checked: 119
-        errors: 45
+        errors: 210
         infos: 0
         seen: 119
         warnings: 0
@@ -3698,7 +3698,7 @@ profiles:
         warnings: 0
       svg:handler:
         checked: 1367
-        errors: 278
+        errors: 472
         infos: 0
         seen: 1367
         warnings: 0
@@ -3710,31 +3710,31 @@ profiles:
         warnings: 0
       svg:image:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 0
         seen: 85
         warnings: 0
       svg:line:
         checked: 119
-        errors: 60
+        errors: 193
         infos: 0
         seen: 119
         warnings: 0
       svg:linearGradient:
         checked: 85
-        errors: 55
+        errors: 39
         infos: 0
         seen: 85
         warnings: 0
       svg:listener:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 0
         seen: 85
         warnings: 0
       svg:metadata:
         checked: 3390
-        errors: 0
+        errors: 194
         infos: 0
         seen: 3390
         warnings: 0
@@ -3752,73 +3752,73 @@ profiles:
         warnings: 0
       svg:path:
         checked: 119
-        errors: 50
+        errors: 203
         infos: 0
         seen: 119
         warnings: 0
       svg:polygon:
         checked: 119
-        errors: 50
+        errors: 203
         infos: 0
         seen: 119
         warnings: 0
       svg:polyline:
         checked: 119
-        errors: 60
+        errors: 193
         infos: 0
         seen: 119
         warnings: 0
       svg:prefetch:
         checked: 85
-        errors: 0
+        errors: 34
         infos: 0
         seen: 85
         warnings: 0
       svg:radialGradient:
         checked: 85
-        errors: 50
+        errors: 41
         infos: 0
         seen: 85
         warnings: 0
       svg:rect:
         checked: 119
-        errors: 60
+        errors: 193
         infos: 0
         seen: 119
         warnings: 0
       svg:script:
         checked: 85
-        errors: 0
+        errors: 119
         infos: 0
         seen: 85
         warnings: 0
       svg:set:
         checked: 506
-        errors: 115
+        errors: 700
         infos: 0
         seen: 506
         warnings: 0
       svg:solidColor:
         checked: 119
-        errors: 60
+        errors: 49
         infos: 0
         seen: 119
         warnings: 0
       svg:stop:
         checked: 42
-        errors: 25
+        errors: 0
         infos: 0
         seen: 42
         warnings: 0
       svg:svg:
         checked: 23
-        errors: 15
+        errors: 21
         infos: 0
         seen: 23
         warnings: 0
       svg:switch:
         checked: 3571
-        errors: 1045
+        errors: 324
         infos: 0
         seen: 3571
         warnings: 0
@@ -3830,37 +3830,37 @@ profiles:
         warnings: 0
       svg:text:
         checked: 119
-        errors: 55
+        errors: 205
         infos: 0
         seen: 119
         warnings: 0
       svg:textArea:
         checked: 119
-        errors: 45
+        errors: 215
         infos: 0
         seen: 119
         warnings: 0
       svg:title:
         checked: 3584
-        errors: 0
+        errors: 122
         infos: 0
         seen: 3584
         warnings: 0
       svg:tspan:
         checked: 181
-        errors: 60
+        errors: 283
         infos: 0
         seen: 181
         warnings: 0
       svg:use:
         checked: 119
-        errors: 45
+        errors: 210
         infos: 0
         seen: 119
         warnings: 0
       svg:video:
         checked: 85
-        errors: 21
+        errors: 119
         infos: 0
         seen: 85
         warnings: 0

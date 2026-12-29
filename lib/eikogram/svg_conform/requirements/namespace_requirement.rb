@@ -253,31 +253,11 @@ module Eikogram
         private
 
         def get_element_namespace_sax(element)
-          # Check if element name has a namespace prefix (e.g., rdf:RDF, cc:Work)
-          if element.name.include?(":")
-            prefix = element.name.split(":").first
-            namespace_uri = find_namespace_uri_for_prefix_sax(element, prefix)
-            return namespace_uri if namespace_uri
-          end
+          return element.prefix_namespace if element.prefix_namespace
 
           # Try to get namespace from xmlns attribute
           namespace = element.namespace
           return namespace if namespace && !namespace.empty?
-
-          nil
-        end
-
-        def find_namespace_uri_for_prefix_sax(element, prefix)
-          # Check current element and ancestors for namespace declarations
-          current = element
-          while current
-            # Check for xmlns:prefix attribute
-            xmlns_attr = "xmlns:#{prefix}"
-            return current.raw_attributes[xmlns_attr] if current.raw_attributes[xmlns_attr]
-
-            # Move to parent
-            current = current.parent
-          end
 
           nil
         end

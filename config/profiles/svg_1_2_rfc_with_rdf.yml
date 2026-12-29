@@ -122,6 +122,7 @@ requirements:
 
   - id: "forbidden_content"
     type: "ForbiddenContentRequirement"
+    match_svg_local_names: true
     description: "Prohibits multimedia, animation, scripting content"
     forbidden_elements: ["script", "audio", "video", "animation", "animateColor", "animateMotion", "animateTransform", "set"]
     forbidden_attributes: ["onload", "onclick", "onmouseover", "onmouseout", "onfocus", "onblur", "onkeydown", "onkeyup", "onkeypress"]

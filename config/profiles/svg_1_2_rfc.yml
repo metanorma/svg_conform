@@ -247,6 +247,7 @@ requirements:
   # RFC 7996 Section 2: Forbidden content - no multimedia, animation, scripting, etc.
   - id: "forbidden_content"
     type: "ForbiddenContentRequirement"
+    match_svg_local_names: true
     description: "Prohibits multimedia, animation, scripting content per RFC 7996 Section 2"
     forbidden_elements: ["script", "audio", "video", "animation", "animateColor", "animateMotion", "animateTransform", "set"]
     forbidden_attributes: ["onload", "onclick", "onmouseover", "onmouseout", "onfocus", "onblur", "onkeydown", "onkeyup", "onkeypress"]
