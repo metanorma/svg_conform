@@ -27,8 +27,9 @@ jobs:
     name: Release
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v4
 
@@ -42,6 +43,23 @@ jobs:
 
       - name: List the built gem
         run: ls -la *.gem
+
+      # SHA256SUMS manifest + SLSA build provenance for the built gem; runs
+      # before the push so an unattested build never reaches rubygems.org.
+      - name: Generate the release provenance
+        id: provenance
+        uses: claricle/.github/.github/actions/release-provenance@34301197a16d42202a6eccc24e8de1bd7a799a43
+        with:
+          artifacts: eikogram-svg-conform-*.gem
+
+      - name: Resolve the release tag
+        id: release_tag
+        run: |
+          set -euo pipefail
+          gem_file="$(find release-artifacts -maxdepth 1 -name 'eikogram-svg-conform-*.gem' | head -n 1)"
+          version="$(basename "$gem_file" .gem)"
+          version="${version#eikogram-svg-conform-}"
+          echo "tag=v${version}" >> "$GITHUB_OUTPUT"
 
       - name: Configure RubyGems credentials for Trusted Publishing
         uses: rubygems/configure-rubygems-credentials@v2.1.0
@@ -61,3 +79,11 @@ jobs:
             fi
             exit "$rc"
           fi
+
+      # The gem rides the tag's GitHub release with the manifest and the
+      # provenance bundle; re-dispatches clobber the same-named assets.
+      - name: Attach the gem and provenance to the GitHub release
+        uses: claricle/.github/.github/actions/release-attach@34301197a16d42202a6eccc24e8de1bd7a799a43
+        with:
+          tag: ${{ steps.release_tag.outputs.tag }}
+          directory: ${{ steps.provenance.outputs.directory }}
