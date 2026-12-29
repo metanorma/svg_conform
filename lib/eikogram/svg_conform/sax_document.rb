@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "leptris"
+require_relative "sax_entity_guard"
 require_relative "sax_validation_handler"
 
 module Eikogram
@@ -42,10 +43,9 @@ module Eikogram
           return handler.result
         end
 
-        parser = Leptris::XML::SAX::Parser.new(handler)
-
         begin
-          parser.parse(@content)
+          input = SaxEntityGuard.prepare(@content)
+          Leptris::XML::SAX::Parser.new(handler).parse(input)
         rescue StandardError => e
           # Handle parse errors
           handler.add_parse_error(e)

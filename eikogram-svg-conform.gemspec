@@ -47,9 +47,7 @@ Gem::Specification.new do |spec|
   # crashed on strict bundler deployments, eikogram/eikogram-svg-conform#130).
   # lens_core 0.1.0 is published, so the 0.2.5-era optionality is obsolete.
   spec.add_dependency "lens_core", "~> 0.1"
-  # 1.10.21.0 accepts malformed internal subsets and exceeds the SAX
-  # entity expansion budget in document_fuzz_spec.rb.
-  spec.add_dependency "leptris", "~> 1.9", "!= 1.10.21.0"
+  spec.add_dependency "leptris", "~> 1.9"
   spec.add_dependency "lutaml", "~> 0.12.48"
   spec.add_dependency "moxml", "~> 0.6.55"
   spec.add_dependency "rainbow"

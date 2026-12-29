@@ -107,6 +107,19 @@ RSpec.describe Eikogram::SvgConform::Document do # rubocop:disable RSpec/SpecFil
     end
   end
 
+  it "rejects cumulative entity expansion over 16 KiB before SAX dispatch" do
+    xml = <<~SVG
+      <!DOCTYPE svg [<!ENTITY pair "&unit;&unit;"><!ENTITY unit '#{'é' * 2048}'>]>
+      <svg><title>&pair;&pair;&unit;</title></svg>
+    SVG
+    expect(Leptris::XML::SAX::Parser).not_to receive(:new)
+    result = parse(xml, Eikogram::SvgConform::SaxDocument)
+
+    expect(result.errors).to contain_exactly(
+      have_attributes(requirement_id: "parse_error", message: /Entity expansion limit exceeded/),
+    )
+  end
+
   it "maps a simulated parser limit error to malformed SVG 1.1 XML" do
     allow(Moxml).to receive(:parse).and_raise(Moxml::ParseError.new("entity amplification limit"))
     result = Eikogram::SvgConform::Validation::Svg11DocumentConformance.new.validate("<svg/>")
@@ -370,13 +383,6 @@ RSpec.describe Eikogram::SvgConform::Document do # rubocop:disable RSpec/SpecFil
           expect(result.document.root.name).to eq("svg")
         else
           result = parse(xml, parser)
-          # Only the known base failure may be pending. A clean result must
-          # reach the matcher so RSpec reports FIXED when Leptris accepts it.
-          expect(result.errors).to all(have_attributes(
-                                         requirement_id: "parse_error", message: "Parse error: leptris_sax_parse failed (rc=-1)",
-                                       ))
-          pending("Leptris SAX rejects a benign internal DTD subset (parse_error). " \
-                  "Follow-up: SAX: accept a benign internal DTD subset (internal entity declarations) without a parse error")
         end
         expect(result.errors).to be_empty
       end
