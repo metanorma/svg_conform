@@ -6,6 +6,7 @@ module Eikogram
   module SvgConform
     module Requirements
       class ForbiddenContentRequirement < BaseRequirement
+        attribute :match_svg_local_names, :boolean, default: false
         attribute :forbidden_elements, :string, collection: true, default: -> {
           []
         }
@@ -17,6 +18,7 @@ module Eikogram
           map "id", to: :id
           map "description", to: :description
           map "type", to: :type
+          map "match_svg_local_names", to: :match_svg_local_names
           map "forbidden_elements", to: :forbidden_elements
           map "forbidden_attributes", to: :forbidden_attributes
         end
@@ -64,7 +66,8 @@ module Eikogram
 
         def validate_sax_element(element, context)
           # Check if this is a forbidden element
-          if forbidden_elements.include?(element.name)
+          if forbidden_elements.include?(element.name) ||
+              (match_svg_local_names && forbidden_elements.include?(element.svg_name))
             context.add_error(
               requirement_id: id,
               message: "Forbidden element '#{element.name}' is not allowed",

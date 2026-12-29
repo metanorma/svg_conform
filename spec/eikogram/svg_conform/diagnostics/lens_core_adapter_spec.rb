@@ -81,6 +81,21 @@ RSpec.describe Eikogram::SvgConform::Diagnostics::LensCoreAdapter do
       expect(counts.fetch("script")).to include("seen" => 1, "checked" => 1, "errors" => 1)
     end
 
+    it "counts SVG local-name matches only where the prefix resolves to SVG" do
+      forbidden = Eikogram::SvgConform::Requirements::ForbiddenContentRequirement.new(
+        id: "forbidden", forbidden_elements: ["script"], match_svg_local_names: true,
+      )
+      profile = Eikogram::SvgConform::Profile.new(name: "svg", requirements: [forbidden])
+      svg = <<~SVG
+        <svg xmlns:s="http://www.w3.org/2000/svg">
+          <s:script/><s:script xmlns:s="urn:foreign"/><s:script/>
+        </svg>
+      SVG
+      counts = Eikogram::SvgConform::Validator.new.validate(svg, profile: profile).coverage.counts
+
+      expect(counts.fetch("s:script")).to include("seen" => 3, "checked" => 2, "errors" => 2)
+    end
+
     %i[sax dom].each do |mode|
       it "counts prefixed elements in string validation with mode set to #{mode}" do
         svg = <<~SVG

@@ -28,6 +28,35 @@ RSpec.describe "SVG 1.2 RFC Profile" do
     end
   end
 
+  it "attributes both RFC script errors to the prefixed SVG element" do
+    svg = <<~SVG
+      <svg:svg xmlns:svg="http://www.w3.org/2000/svg" viewBox="0 0 1 1">
+        <svg:script>alert(1)</svg:script>
+      </svg:svg>
+    SVG
+    result = Eikogram::SvgConform::Validator.new.validate(svg, profile: :svg_1_2_rfc)
+
+    expect(result).not_to be_valid
+    expect(result.errors.map(&:requirement_id)).to contain_exactly("allowed_elements", "forbidden_content")
+    expect(result.coverage.counts.fetch("svg:script")).to include(
+      "seen" => 1, "checked" => 1, "errors" => 2,
+    )
+  end
+
+  it "respects inherited and rebound prefixes when checking SVG names" do
+    svg = <<~SVG
+      <svg xmlns:s="http://www.w3.org/2000/svg" viewBox="0 0 1 1">
+        <s:g><s:script/></s:g>
+        <s:script xmlns:s="urn:foreign"/>
+      </svg>
+    SVG
+    result = Eikogram::SvgConform::Validator.new.validate(svg, profile: :svg_1_2_rfc)
+
+    expect(result.errors.map(&:requirement_id)).to contain_exactly(
+      "allowed_elements", "forbidden_content", "namespace_validation"
+    )
+  end
+
   describe "profile loading" do
     it "loads the SVG 1.2 RFC profile successfully" do
       profile = Eikogram::SvgConform::Profile.load_from_file(svg_1_2_rfc_profile_path)

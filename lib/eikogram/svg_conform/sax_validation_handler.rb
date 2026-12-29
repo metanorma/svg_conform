@@ -83,7 +83,6 @@ module Eikogram
       def start_element(name, attributes = [])
         @root_seen = true
         attrs = attributes.to_h
-        @context.record_element(name, attrs)
 
         # Calculate position among siblings at current level
         current_counters = @position_counters.last || {}
@@ -99,6 +98,8 @@ module Eikogram
           path: @path_stack.dup,
           parent: @element_stack.last,
         )
+
+        @context.record_element(name, attrs, element)
 
         # Push to stacks
         @element_stack.push(element)
