@@ -31,10 +31,12 @@ RSpec.describe Eikogram::SvgConform::CoverageMeasured do
     end
   end
 
-  it "records the current version and every shipped profile" do
+  it "matches the committed report across all shipped profiles" do
     path = File.expand_path("../../../data/coverage/measured.yml", __dir__)
-    snapshot = YAML.safe_load_file(path)
+    report = described_class.report
+    expect(report).to eq(File.read(path, universal_newline: true))
 
+    snapshot = YAML.safe_load(report)
     expect(snapshot.fetch("version")).to eq(Eikogram::SvgConform::VERSION)
     names = Eikogram::SvgConform::Profiles::PROFILE_NAMES.map(&:to_s).sort
     expect(snapshot.fetch("profiles").keys).to eq(names)
