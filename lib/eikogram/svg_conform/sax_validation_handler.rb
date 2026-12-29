@@ -47,6 +47,7 @@ module Eikogram
         @profile = profile
         @source = source
         @source_validated = false
+        @root_seen = false
         @element_stack = [] # Track parent-child hierarchy
         @path_stack = [] # Current element path
         @position_counters = [] # Stack of sibling counters per level
@@ -80,6 +81,7 @@ module Eikogram
 
       # SAX Event: Element start tag
       def start_element(name, attributes = [])
+        @root_seen = true
         attrs = attributes.to_h
         @context.record_element(name, attrs)
 
@@ -134,6 +136,8 @@ module Eikogram
       # SAX Event: Document complete
       def end_document
         run_source_validation
+        add_parse_error(ParseError.new("Missing root element")) unless @root_seen
+
         # Run deferred validation
         @deferred_requirements.each do |req|
           req.validate_sax_complete(@context)
