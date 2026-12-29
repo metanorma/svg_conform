@@ -107,6 +107,23 @@ RSpec.describe Eikogram::SvgConform::Document do # rubocop:disable RSpec/SpecFil
     end
   end
 
+  ['<!ENTITY 1bad "unused">', '<!ENTITY bad "a & b">', '<!ENTITY bad "%missing;">'].each do |declaration|
+    it "rejects the malformed unused declaration #{declaration.inspect} alongside an Illustrator namespace" do
+      xml = <<~SVG
+        <!DOCTYPE svg [<!ENTITY ns_svg "http://www.w3.org/2000/svg">#{declaration}]>
+        <svg/>
+      SVG
+      expect_parse_rejection(xml, Eikogram::SvgConform::SaxDocument)
+    end
+  end
+
+  it "passes unused declarations with references, comments and processing instructions to SAX intact" do
+    ['<!ENTITY copy "&#169;">', "<!-- note -->", "<?note test?>"].each do |markup|
+      xml = %(<!DOCTYPE svg [<!ENTITY ns_svg "http://www.w3.org/2000/svg">#{markup}]><svg/>)
+      expect(Eikogram::SvgConform::SaxEntityGuard.prepare(xml)).to eq(xml)
+    end
+  end
+
   it "rejects cumulative entity expansion over 16 KiB before SAX dispatch" do
     xml = <<~SVG
       <!DOCTYPE svg [<!ENTITY pair "&unit;&unit;"><!ENTITY unit '#{'é' * 2048}'>]>

@@ -9,9 +9,14 @@ module Eikogram
     class SaxEntityGuard
       LIMIT = 16 * 1024
       COMMENT_OR_PI = /<!--.*?-->|<\?.*?\?>/m
-      MISC = /\s+|#{COMMENT_OR_PI}/
+      SPACE = /[ \t\r\n]+/
+      MISC = /#{SPACE}|#{COMMENT_OR_PI}/
       SUBSET_START = /<!DOCTYPE\s+(?:[^>"'\[]|"[^"]*"|'[^']*')*\[/
-      ENTITY = /<!ENTITY\s+([^\s%<>"']+)\s+(?:"([^"]*)"|'([^']*)')\s*>/
+      # Leave non-ASCII names to SAX. Only plain ASCII declarations can
+      # qualify for the older parser's internal-subset workaround.
+      NAME = /(?:[a-zA-Z_:]|[^\x00-\x7f])(?:[a-zA-Z0-9_.:-]|[^\x00-\x7f])*/
+      ENTITY = /<!ENTITY#{SPACE}(#{NAME})#{SPACE}(?:"([^"]*)"|'([^']*)')[ \t\r\n]*>/
+      INVALID_VALUE = /[\x00-\x08\x0B\x0C\x0E-\x1F%]|&(?!(?:#{NAME}|#\d+|#x\h+);)/
       PARAMETER_OR_EXTERNAL = /<!ENTITY\s+(?:%|\S+\s+(?:SYSTEM|PUBLIC)\b)/
       REFERENCE = /&([^\s&;<>#]+);/
       BODY_TOKEN = /#{COMMENT_OR_PI}|<!\[CDATA\[.*?\]\]>|#{REFERENCE}/m
@@ -35,13 +40,13 @@ module Eikogram
         return @source unless @scanner.skip(SUBSET_START)
 
         start = @scanner.pos
-        only_entities = read_subset
+        plain_subset = read_subset
         finish = @scanner.pos
         raise ParseError, "Unclosed internal subset" unless @scanner.skip(/\]\s*>/)
 
         # Older SAX parsers reject even unused Illustrator declarations.
         # Source requirements still inspect the original, unmodified XML.
-        if !references_used?(@scanner.rest) && only_entities
+        if !references_used?(@scanner.rest) && plain_subset
           return @source.byteslice(0, start) + @source.byteslice(finish..)
         end
 
@@ -51,22 +56,33 @@ module Eikogram
       private
 
       def read_subset
-        only_entities = true
+        plain_subset = true
         until @scanner.eos? || @scanner.check(/\]/)
-          next if @scanner.skip(MISC)
+          next if @scanner.skip(SPACE)
 
           if @scanner.skip(ENTITY)
-            @values[@scanner[1]] ||= @scanner[2] || @scanner[3]
+            value = record_entity
+            plain_subset = false if value.include?("&") || !@scanner.matched.ascii_only?
+          elsif @scanner.skip(COMMENT_OR_PI)
+            plain_subset = false
           elsif @scanner.check(/<!ENTITY\b/) && !@scanner.check(PARAMETER_OR_EXTERNAL)
             raise ParseError, "Malformed entity declaration"
           elsif @scanner.check(/<!--|<\?/)
             raise ParseError, "Unclosed comment or processing instruction"
           else
-            only_entities = false
+            plain_subset = false
             @scanner.skip(/"[^"]*"|'[^']*'|[^<"'\]]+/) || @scanner.getch
           end
         end
-        only_entities
+        plain_subset
+      end
+
+      def record_entity
+        value = @scanner[2] || @scanner[3]
+        raise ParseError, "Malformed entity value" if value.match?(INVALID_VALUE)
+
+        @values[@scanner[1]] ||= value
+        value
       end
 
       def references_used?(body)
