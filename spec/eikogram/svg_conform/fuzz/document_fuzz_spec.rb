@@ -124,6 +124,40 @@ RSpec.describe Eikogram::SvgConform::Document do # rubocop:disable RSpec/SpecFil
     end
   end
 
+  # Leptris 1.10.21.0 accepts both inputs. A native parser error on older
+  # versions must not hide a regression in the checks before SAX dispatch.
+  it "rejects repeated unfinished entity declarations before SAX dispatch" do
+    xml = <<~SVG
+      <!DOCTYPE svg [<!ENTITY ok "v">#{'<!ENTITY a "' * 4_000}]>
+      <svg><title>&ok;</title></svg>
+    SVG
+    expect(Leptris::XML::SAX::Parser).not_to receive(:new)
+    result = parse(xml, Eikogram::SvgConform::SaxDocument)
+
+    expect(result.errors).to contain_exactly(
+      have_attributes(requirement_id: "parse_error", message: /Malformed entity declaration/),
+    )
+  end
+
+  it "rejects the billion laughs seed before SAX dispatch" do
+    declarations, references = SvgFuzz.billion_laughs
+    xml = %(<!DOCTYPE svg [#{declarations}]><svg><title>before#{references}after</title></svg>)
+    expect(Leptris::XML::SAX::Parser).not_to receive(:new)
+    result = parse(xml, Eikogram::SvgConform::SaxDocument)
+
+    expect(result.errors).to contain_exactly(
+      have_attributes(requirement_id: "parse_error", message: /Entity expansion limit exceeded/),
+    )
+  end
+
+  it "passes ordinary internal entity text and its title references to SAX unchanged" do
+    xml = <<~SVG
+      <!DOCTYPE svg [<!ENTITY city "Montréal">]>
+      <svg><title>&city; to &city;</title></svg>
+    SVG
+    expect(Eikogram::SvgConform::SaxEntityGuard.prepare(xml)).to eq(xml)
+  end
+
   it "rejects cumulative entity expansion over 16 KiB before SAX dispatch" do
     xml = <<~SVG
       <!DOCTYPE svg [<!ENTITY pair "&unit;&unit;"><!ENTITY unit '#{'é' * 2048}'>]>
