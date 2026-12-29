@@ -13,6 +13,13 @@ Gem::Specification.new do |spec|
   spec.email = ["open.source@ribose.com"]
 
   spec.summary = "SVG profile conformance checker for Ruby."
+  spec.post_install_message = <<~MESSAGE
+    The eikogram-svg-conform gem is retired. The SVG conformance lens now
+    ships inside the eikogram-svg gem (Eikogram::Svg::Conform,
+    Eikogram::Svg.validate(bytes, profile:),
+    Eikogram::Svg.validate_file(path, profile:)). This repository receives no
+    further releases. See https://github.com/eikogram/eikogram-svg-ruby/issues/179
+  MESSAGE
   spec.description = <<~HEREDOC
     Eikogram::SvgConform validates SVG documents against configurable profiles and
     remediates profile violations where a fix is possible. Profiles are
